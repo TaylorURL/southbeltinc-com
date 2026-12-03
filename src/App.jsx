@@ -9,24 +9,8 @@ import { QuoteProvider } from './context/quotes/QuoteProvider';
 import Home from './views/home/HomeView';
 import { lazyRoute } from './utils/loading/LazyRouteUtility';
 
-/**
- * Every route but the home page is its own chunk. Imported statically, the
- * catalog, the equipment pages, the request forms, and the legal text all land in the entry bundle,
- * so a visitor reading the home page waits for code for pages they will never
- * open. Split, each page costs one request at the moment somebody asks for it,
- * and the placeholder below holds the space while it arrives.
- *
- * The home page is the exception because it is the page most visitors land on,
- * and a boundary that falls back on the first render paints a placeholder the
- * height of a skeleton and then a page ten times taller, which shoves the
- * footer down the screen and counts against the layout shift score. Resolved
- * synchronously, React's first commit is the finished page.
- *
- * Each loader goes through lazyRoute, which keeps the build refresh - a tab
- * still holding the previous build asks for a chunk filename the host has
- * replaced, reloads onto the current document, and lands on the page rather
- * than on an error screen - and lets the chunk be fetched ahead of the click.
- */
+// Every route but home is its own chunk. Home stays in the entry bundle so the first render is the finished page, with no placeholder shift.
+// lazyRoute reloads a tab holding an old build onto the current one, and lets a chunk be fetched before the click.
 const Equipment = lazyRoute(() => import('./views/equipment/EquipmentView'));
 const EquipmentDetail = lazyRoute(() => import('./views/equipment/EquipmentDetailView'));
 const UsedEquipment = lazyRoute(() => import('./views/equipment/UsedEquipmentView'));
@@ -41,12 +25,7 @@ const Privacy = lazyRoute(() => import('./views/legal/PrivacyView'));
 const Terms = lazyRoute(() => import('./views/legal/TermsView'));
 const NotFound = lazyRoute(() => import('./views/errors/NotFoundView'));
 
-/**
- * Which chunk a path will need, in the order the router ranks them: the used
- * list ahead of the machine pages it shares a prefix with. A path that matches
- * none is the home page, which is in the entry bundle, or a page that does not
- * exist, which is not worth fetching ahead.
- */
+// In the order the router ranks them: the used list ahead of the machine pages that share its prefix.
 const chunks = [
   [/^\/equipment\/?$/, Equipment],
   [/^\/equipment\/used\/?$/, UsedEquipment],
@@ -72,26 +51,11 @@ const preloadAll = () => {
   NotFound.preload();
 };
 
-/**
- * Whether the app has committed once. The entrance below is for a page that is
- * arriving, and on the first commit nothing is: the shell in index.html has
- * already drawn the first screen, so the route React resolves synchronously is
- * a page the reader is looking at rather than one appearing.
- */
+// The first commit draws over the shell already on screen, so it must not animate in.
 let committed = false;
 
-/**
- * The route's entrance. It carries the fade and short rise for a page that
- * replaces something else on screen - the next route on a navigation, and the placeholder on a
- * chunk that has just landed - and no fade for the one route that is already
- * drawn when React reaches it, where the animation would blink the page out and
- * then hold it, and the photo behind it, at zero opacity until the bundle had
- * run.
- *
- * The choice is taken at mount and kept. Adding the class to a live element
- * replays the animation, so a re-render for any other reason would fade a page
- * the reader is part way through reading.
- */
+// Fades in a page that replaces something on screen, but not the first route, which is already drawn.
+// Decided at mount and kept: adding the class again would replay the fade while someone reads.
 function RouteEntrance({ children }) {
   const [entering] = useState(() => committed);
   return <div className={entering ? 'page-in' : undefined}>{children}</div>;
@@ -109,15 +73,10 @@ export default function App() {
       <RoutePreloader preload={preloadPath} preloadAll={preloadAll} />
       <ClickSpark />
       <Layout>
-        {/* The boundary is keyed on the path so each route mounts its own. A
-            navigation is a transition, and React holds a boundary already on
-            screen at its old content rather than swapping in a fallback, so one
-            boundary shared across routes shows the page being left for as long
-            as the next chunk takes and the placeholder never renders. */}
+        {/* Keyed on the path: one boundary shared across routes keeps showing the old page
+           and never renders the placeholder. */}
         <Suspense key={pathname} fallback={<RouteFallback />}>
-          {/* Inside the boundary and keyed on the path, so the page that
-              replaces the placeholder fades in rather than appearing between two
-              frames, and the placeholder itself keeps its own entrance. */}
+          {/* Keyed on the path so the page that replaces the placeholder fades in. */}
           <RouteEntrance key={pathname}>
             <Routes>
               <Route path="/" element={<Home />} />
