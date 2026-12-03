@@ -9,7 +9,7 @@ import PartTile from '../../components/parts/PartTile';
 import SectionHeading from '../../components/page-bands/SectionHeading';
 import Photo from '../../components/photos/Photo';
 import { featuredBrands } from '../../constants/brands/BrandConstants';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
 import { faqs } from '../../constants/faqs/FAQConstants';
 import { featuredCategories } from '../../constants/parts/PartCategoryConstants';

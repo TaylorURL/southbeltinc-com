@@ -4,7 +4,7 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import FAQList from '../../components/faqs/FAQList';
 import PageHeader from '../../components/page-bands/PageHeader';
 import Photo from '../../components/photos/Photo';
-import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
+import { company, mainPhone, phoneHref } from '../../constants/companies/CompanyConstants';
 import {
   formatPrice,
   usedDisclaimer,

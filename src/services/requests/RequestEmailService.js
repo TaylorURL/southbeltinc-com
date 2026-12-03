@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
-// Requests leave as mailto email: no backend, no stored customer data. Plant, pugmill and equipment quotes go to quotes@, rentals to rentals@, the rest to sales@.
-// The plain text is built apart from the link so the page can show it when no mail program opens.
+// Requests leave as mailto email, with no backend and no stored customer data. Plain text is
+// built apart from the link so the page can show it when no mail program opens.
 
 // `value` is what a link passes as `?topic=` to open the form with that topic chosen.
 export const requestTopics = [
@@ -188,38 +187,4 @@ export function equipmentQuoteHref(item) {
     '',
   ].join('\n');
   return toMailto(company.email.quotes, subject, body);
-}
-
-// Holds the request just handed to the mail program and the copy button's state, for every request page.
-export function useSentRequest() {
-  const [sent, setSent] = useState(null);
-  const [copied, setCopied] = useState(false);
-
-  // The label reverts so the button offers the copy again; the timer lives in an effect
-  // so leaving the page clears it.
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const send = useCallback((request) => {
-    setSent(request);
-    setCopied(false);
-    window.location.href = request.mailto;
-  }, []);
-
-  const copyRequest = useCallback(async () => {
-    if (!sent) return;
-    try {
-      await navigator.clipboard.writeText(
-        `To: ${sent.recipient}\nSubject: ${sent.subject}\n\n${sent.body}`
-      );
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  }, [sent]);
-
-  return { sent, copied, send, copyRequest };
 }

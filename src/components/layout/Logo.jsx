@@ -1,4 +1,4 @@
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 // The company's published raster: the type and diamond are one drawing, so do not rebuild it in HTML.
 // `imageClass` and `sizes` must change together, or the browser fetches the wrong cut.

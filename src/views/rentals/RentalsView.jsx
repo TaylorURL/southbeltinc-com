@@ -10,7 +10,7 @@ import ContactFields from '../../components/forms/ContactFields';
 import FormErrorSummary from '../../components/forms/FormErrorSummary';
 import FormField from '../../components/forms/FormField';
 import SentRequest from '../../components/forms/SentRequest';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import {
   rentalFaqs,
   rentalFleet,
@@ -19,7 +19,8 @@ import {
   rentalTimeFrames,
 } from '../../constants/rentals/RentalConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
-import { buildRentalRequest, useSentRequest } from '../../services/requests/RequestEmailService';
+import { buildRentalRequest } from '../../services/requests/RequestEmailService';
+import { useSentRequest } from '../../hooks/requests/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { faqSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';

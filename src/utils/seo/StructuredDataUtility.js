@@ -1,6 +1,6 @@
 // The extension is spelled out so this module loads in plain Node, where the
 // crawl-file generator imports it, as well as through the bundler.
-import { company, mainPhone } from '../../constants/company/CompanyConstants.js';
+import { company, mainPhone } from '../../constants/companies/CompanyConstants.js';
 
 // Google drops a block that references a field it cannot verify, so a blank field in
 // `company` is left out, not emitted empty.

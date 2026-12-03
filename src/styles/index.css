@@ -529,10 +529,8 @@
     @apply text-ink-muted;
   }
 
-  /* The transparent border keeps every variant the same height. transform is transitioned
-     so the press scale animates. */
-  /* Labels are Title Case in the source (what screen readers and copies carry) and
-     drawn in capitals here. */
+  /* The transparent border keeps every variant the same height. Labels stay Title Case in
+     the source for screen readers and copies; capitals are drawn here. */
   .btn {
     @apply inline-flex min-h-control select-none items-center justify-center gap-2 rounded border-2 border-transparent text-center font-display text-[0.8125rem] font-bold uppercase leading-none tracking-[0.06em] transition-[color,background-color,border-color,transform] duration-fast ease-quart-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
   }
@@ -590,8 +588,6 @@
 
   /* Only linked cards lift: a hover on a static card promises a click it cannot keep.
      hover: is gated by hoverOnlyWhenSupported, so a tap does not stick. */
-  /* The edge turns tan as the card lifts, so the hover answers in the brand's
-     accent rather than in shadow alone. */
   .card-lift {
     @apply transition-[box-shadow,transform,border-color] duration-base ease-quart-out hover:-translate-y-0.5 hover:border-[color:var(--tan)] hover:shadow-card-hover;
   }
@@ -600,10 +596,8 @@
     @apply block select-none font-display text-xs font-bold uppercase tracking-eyebrow text-ink-muted;
   }
 
-  /* Fields own their whole focus look (border plus halo), so outline-none keeps the
-     global ring off them. 16px is the floor: smaller and iOS zooms on focus. */
-  /* min-w-0 lets a select shrink below its longest option, so the form never outgrows
-     the screen. */
+  /* outline-none keeps the global ring off fields, which draw their own focus. 16px is the
+     floor: smaller and iOS zooms on focus. min-w-0 lets a select shrink to fit the screen. */
   .field {
     @apply min-h-control w-full min-w-0 rounded border border-line-field px-4 py-2 text-ink transition-[border-color,box-shadow] duration-fast placeholder:text-ink-faint hover:border-ink-faint focus:border-focus;
     /* The floor is absolute rather than relative, so a page set at a smaller
