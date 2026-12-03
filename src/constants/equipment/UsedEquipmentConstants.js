@@ -7,8 +7,6 @@
  * the company's own wording.
  */
 
-export const usedListedOn = '2026-10-05';
-
 export const usedDisclaimer =
   'This item is offered as-is, where-is with no warranty or guarantee implied or expressed. Southbelt Repair and Supply Inc. makes no warranties or claims regarding the condition, completeness, or performance of the item.';
 
