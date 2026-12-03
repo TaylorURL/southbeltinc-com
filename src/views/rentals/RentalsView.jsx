@@ -10,7 +10,7 @@ import ContactFields from '../../components/forms/ContactFields';
 import FormErrorSummary from '../../components/forms/FormErrorSummary';
 import FormField from '../../components/forms/FormField';
 import SentRequest from '../../components/forms/SentRequest';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import {
   rentalFaqs,
   rentalFleet,

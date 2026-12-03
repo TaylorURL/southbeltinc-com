@@ -8,7 +8,7 @@ import {
   mapHref,
   phoneHref,
   telHref,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { currentYear } from '../../utils/time/LocalTimeUtility';
 

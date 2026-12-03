@@ -7,7 +7,7 @@ import FormField from '../../components/forms/FormField';
 import SentRequest from '../../components/forms/SentRequest';
 import LocationCards from '../../components/locations/LocationCards';
 import PageHeader from '../../components/page-bands/PageHeader';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
 import {
   buildContactRequest,

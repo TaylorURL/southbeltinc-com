@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 
 // Requests leave as mailto email: no backend, no stored customer data. Plant, pugmill and equipment quotes go to quotes@, rentals to rentals@, the rest to sales@.
 // The plain text is built apart from the link so the page can show it when no mail program opens.

@@ -6,7 +6,7 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import FormField from '../../components/forms/FormField';
 import PartCard from '../../components/parts/PartCard';
 import NotFoundView from '../errors/NotFoundView';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
 import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
 import { serviceBySlug } from '../../constants/services/ServiceConstants';

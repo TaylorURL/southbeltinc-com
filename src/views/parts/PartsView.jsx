@@ -7,7 +7,7 @@ import FAQList from '../../components/faqs/FAQList';
 import PageHeader from '../../components/page-bands/PageHeader';
 import PartCard from '../../components/parts/PartCard';
 import { brands } from '../../constants/brands/BrandConstants';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { partsFaqs } from '../../constants/faqs/FAQConstants';
 import { categoryBySlug, partCategories } from '../../constants/parts/PartCategoryConstants';
 import { searchParts } from '../../constants/parts/PartConstants';

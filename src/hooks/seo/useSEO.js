@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { company, indexable } from '../../constants/company/CompanyConstants';
+import { company, indexable } from '../../constants/companies/CompanyConstants';
 
 // Writes every head tag as each route mounts: title, description, canonical, robots, Open Graph and JSON-LD.
 // Meta tags are reused; JSON-LD scripts carry `data-seo` and are removed on unmount. Titles get no brand suffix.

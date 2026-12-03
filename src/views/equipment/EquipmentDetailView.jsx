@@ -5,7 +5,7 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import EquipmentCard from '../../components/equipment/EquipmentCard';
 import PageHeader from '../../components/page-bands/PageHeader';
 import NotFoundView from '../errors/NotFoundView';
-import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
+import { company, mainPhone, phoneHref } from '../../constants/companies/CompanyConstants';
 import { equipmentBySlug, equipmentGroups } from '../../constants/equipment/EquipmentConstants';
 import { specsBySlug } from '../../constants/equipment/EquipmentSpecConstants';
 import { equipmentQuoteHref } from '../../services/requests/RequestEmailService';

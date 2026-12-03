@@ -1,7 +1,7 @@
 // The policy must match what the code does. Describe any new tracker, form backend,
 // map or widget here in the same change.
 import PageHeader from '../../components/page-bands/PageHeader';
-import { company } from '../../constants/company/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 export const metadata = {

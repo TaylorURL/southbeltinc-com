@@ -1,6 +1,6 @@
 import { MapPin, Phone } from 'lucide-react';
 import Photo from '../photos/Photo';
-import { addressOf, company, mapHref, telHref } from '../../constants/company/CompanyConstants';
+import { addressOf, company, mapHref, telHref } from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 // `detailed` adds the building photo and the yard's own line, for the contact page.

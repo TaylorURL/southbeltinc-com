@@ -1,7 +1,7 @@
 // Drives the services page, the header column and request topics. `slug` is an inbound anchor: add and retire, never rename.
 // The order is emphasis; the `featured` ones lead the page and fill the home cards.
 
-import { company } from '../company/CompanyConstants.js';
+import { company } from '../companies/CompanyConstants.js';
 
 export const services = [
   {

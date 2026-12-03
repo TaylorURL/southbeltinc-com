@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
+import { mainPhone, phoneHref } from '../../constants/companies/CompanyConstants';
 
 export default function CallToAction({
   title = 'Plant down or planning a new one?',
