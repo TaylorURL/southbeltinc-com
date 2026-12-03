@@ -1,12 +1,7 @@
 import { Check, Copy } from 'lucide-react';
-import { iconSize } from '../../lib/icon-size';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * What a request page shows once it has handed the message to the mail
- * program: the message itself, and a button that copies it. A machine with no
- * mail program configured opens nothing, and a visitor who can see and copy the
- * message is not stuck.
- */
+// Shows the composed message with a copy button, for machines where the mailto opens nothing.
 export default function SentRequest({ sent, copied, onCopy, recipient, headingLevel = 2 }) {
   if (!sent) return null;
   const Heading = `h${headingLevel}`;

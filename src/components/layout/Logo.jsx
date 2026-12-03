@@ -1,20 +1,7 @@
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
-/**
- * The company's own logo: the black-outlined oval with the navy and sky diamond
- * and the heavy italic name. It is the raster the company publishes, trimmed to
- * its drawn edge and cut at three widths, because the lockup's type and
- * diamond are one drawing and setting the name as HTML beside a mark would be a
- * different logo.
- *
- * It is drawn for a white ground, which the header is, so there it sits on
- * nothing. `plate="white"` draws it on a white pill, which is how it sits on
- * the black footer, where the black outline would otherwise vanish.
- *
- * `imageClass` sets the rendered width, and `sizes` restates it for the browser,
- * so it picks the cut for the screen's density and no more. The two travel
- * together: a width changed in one and not the other fetches the wrong cut.
- */
+// The company's published raster: the type and diamond are one drawing, so do not rebuild it in HTML.
+// `imageClass` and `sizes` must change together, or the browser fetches the wrong cut.
 export default function Logo({
   imageClass = 'w-36',
   sizes = '144px',

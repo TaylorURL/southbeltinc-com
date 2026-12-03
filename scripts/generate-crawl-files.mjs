@@ -2,58 +2,31 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-/**
- * Writes every crawler-facing file from the same content modules the pages
- * render: public/sitemap.xml, public/robots.txt, public/llms.txt, and the
- * business JSON-LD block, the robots meta tag and the Equipment panel's
- * destination list inside index.html. A machine or a part added to the catalog
- * is in the sitemap and llms.txt on the next build, and a phone number changed in
- * company.js reaches the static structured data without a second edit. Any of
- * these maintained by hand goes stale the first time someone forgets, and a
- * stale one is worse than none, because it points crawlers at claims the site
- * no longer makes.
- *
- * robots.txt is generated here rather than kept as a static file so its
- * `Sitemap:` line cannot name a different domain than the sitemap it points
- * at. Both read the same origin, which comes from VITE_SITE_URL when the host
- * sets one.
- *
- * Indexing is one switch, VITE_SITE_INDEXABLE. Until it is 'true' the site is
- * a staging copy: robots.txt refuses every crawler, the shell carries
- * `noindex, nofollow`, and src/lib/seo.js writes the same on every route. The
- * day the site answers at its own domain, the host sets the variable and the
- * next build opens all three at once.
- *
- * Runs as the `prebuild` script, ahead of Vite copying `public/` into `dist/`.
- */
+// Runs as `prebuild`: writes sitemap.xml, robots.txt, llms.txt and the JSON-LD, robots meta and Equipment list
+// in index.html from the content modules, so none can go stale. Until VITE_SITE_INDEXABLE is 'true', all say noindex.
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const { company, addressOf, indexable } = await import(
-  pathToFileURL(resolve(root, 'src/content/company.js'))
+  pathToFileURL(resolve(root, 'src/constants/company/CompanyConstants.js'))
 );
 const { equipment, equipmentGroups } = await import(
-  pathToFileURL(resolve(root, 'src/content/equipment.js'))
+  pathToFileURL(resolve(root, 'src/constants/equipment/EquipmentConstants.js'))
 );
 const { usedEquipment } = await import(
-  pathToFileURL(resolve(root, 'src/content/used-equipment.js'))
+  pathToFileURL(resolve(root, 'src/constants/equipment/UsedEquipmentConstants.js'))
 );
-const { rentalFleet } = await import(pathToFileURL(resolve(root, 'src/content/rentals.js')));
+const { rentalFleet } = await import(pathToFileURL(resolve(root, 'src/constants/rentals/RentalConstants.js')));
 const { partCategories } = await import(
-  pathToFileURL(resolve(root, 'src/content/part-categories.js'))
+  pathToFileURL(resolve(root, 'src/constants/parts/PartCategoryConstants.js'))
 );
-const { parts } = await import(pathToFileURL(resolve(root, 'src/content/parts.js')));
-const { services } = await import(pathToFileURL(resolve(root, 'src/content/services.js')));
+const { parts } = await import(pathToFileURL(resolve(root, 'src/constants/parts/PartConstants.js')));
+const { services } = await import(pathToFileURL(resolve(root, 'src/constants/services/ServiceConstants.js')));
 const { localBusinessSchema } = await import(
-  pathToFileURL(resolve(root, 'src/lib/structured-data.js'))
+  pathToFileURL(resolve(root, 'src/utils/seo/StructuredDataUtility.js'))
 );
 
-/**
- * Vite rewrites `import.meta.env` for the bundle, but this script runs in plain
- * Node, so the same variable has to be read off `process.env` here. Without this
- * the generated files would keep the fallback origin while the pages used the
- * configured one.
- */
+// This runs in plain Node, so the variable comes from process.env, not import.meta.env.
 const siteUrl = (process.env.VITE_SITE_URL || company.url).replace(/\/$/, '');
 
 /** `changefreq` and `priority` are hints; the ordering below reflects how often each page changes. */
@@ -95,13 +68,8 @@ const body = routes
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 
-/**
- * Crawlers that only collect training data. Named and refused so the stance is
- * a decision rather than a default: a citation in an AI answer sends a customer
- * here, so the fetchers behind those answers stay allowed, while inclusion in a
- * training set sends nothing back. Blocking Google-Extended does not affect
- * Search, and blocking GPTBot does not stop ChatGPT citing the site.
- */
+// Crawlers that only collect training data are refused: a training set sends no customers back.
+// Blocking Google-Extended does not affect Search, and blocking GPTBot does not stop ChatGPT citing the site.
 const trainingCrawlers = [
   'GPTBot',
   'ClaudeBot',
@@ -112,13 +80,7 @@ const trainingCrawlers = [
   'meta-externalagent',
 ];
 
-/**
- * The other half of the same decision. Each of these fetches a page because
- * somebody asked a question it answers, and the answer carries a link back, so
- * each is named and allowed rather than left to the wildcard. Naming both lists
- * is what makes the file a position on every crawler that matters, instead of a
- * list of refusals and silence for the rest.
- */
+// Fetchers behind AI answers are named and allowed, because each answer links back here.
 const citationCrawlers = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User'];
 
 const openRobots = [
@@ -172,11 +134,7 @@ const llms = [
   '',
 ].join('\n');
 
-/**
- * The static copy of the LocalBusiness block, replaced inside index.html so the
- * shell states the business identity to fetchers that never run the app. The
- * script tag's id is the anchor; everything between its tags is rewritten.
- */
+// The script tag's id is the anchor; everything between its tags is rewritten.
 const indexPath = resolve(root, 'index.html');
 const indexHtml = await readFile(indexPath, 'utf8');
 const block = JSON.stringify(localBusinessSchema(), null, 2).replace(/^/gm, '      ');
@@ -201,12 +159,8 @@ synced = synced.replace(
 const escape = (value) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/**
- * One row of the shell's Equipment panel: an anchor and a name, under its
- * group's label. The indentation is baked into the strings because the result
- * is spliced into index.html, which Prettier formats; a row at the wrong depth
- * shows up as a diff on every build.
- */
+// The indentation is baked in because the result is spliced into Prettier-formatted index.html;
+// a row at the wrong depth shows up as a diff on every build.
 const shellRows = equipmentGroups
   .map((group) =>
     [

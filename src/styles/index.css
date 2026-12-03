@@ -1,0 +1,814 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted variable latin cuts: no extra DNS or TLS trip, and one file covers every weight.
+   The italic is its own file because Archivo's italic is drawn, not slanted. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-variable.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-variable.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-italic-latin-variable.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Local fallbacks re-metricked to each web font's size, so the swap does not reflow text.
+   The italic one is measured against Arial Bold Italic at 800, the only italic the site sets. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  font-display: swap;
+  size-adjust: 104.97%;
+  ascent-override: 92.29%;
+  descent-override: 22.98%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-style: normal;
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  font-display: swap;
+  size-adjust: 103.53%;
+  ascent-override: 84.8%;
+  descent-override: 20.28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-style: italic;
+  src: local('Arial Bold Italic'), local('Arial Italic'), local('Helvetica Neue Bold Italic');
+  font-display: swap;
+  size-adjust: 104.04%;
+  ascent-override: 84.39%;
+  descent-override: 20.18%;
+  line-gap-override: 0%;
+}
+
+/* Primitives, then semantics, then component classes. Components use semantics only, so one naming --navy-700 is a bug.
+   Tan fails as text on white: on a light ground use it only as a fill or a rule. */
+:root {
+  --navy-50: #f3f4fa;
+  --navy-100: #e4e6f3;
+  --navy-200: #c9cde8;
+  --navy-300: #a2a8d6;
+  --navy-400: #737bbd;
+  --navy-500: #5058a3;
+  --navy-600: #3c4389;
+  --navy-700: #2f3575;
+  --navy-800: #272b67;
+  --navy-900: #1d2050;
+  --navy-950: #11132f;
+
+  --sky-50: #f1f8fc;
+  --sky-100: #ddf0f8;
+  --sky-200: #a7d5e9;
+  --sky-300: #7fc2df;
+  --sky-400: #4fa8cf;
+  --sky-500: #2b8cb8;
+  --sky-600: #1f7099;
+  --sky-700: #1b5a7c;
+
+  --tan-50: #faf6ec;
+  --tan-100: #f3ead3;
+  --tan-200: #e7d6ab;
+  --tan-300: #d3b574;
+  --tan-400: #c19e55;
+  --tan-500: #a68340;
+  --tan-600: #836631;
+  --tan-700: #634d26;
+
+  --iron-50: #f6f7f9;
+  --iron-100: #eceef2;
+  --iron-200: #d8dce3;
+  --iron-300: #b6bcc8;
+  --iron-400: #8a92a3;
+  --iron-500: #646d80;
+  --iron-600: #4a5264;
+  --iron-700: #363c4b;
+  --iron-800: #232733;
+  --iron-900: #15181f;
+  --iron-950: #0b0d12;
+
+  --red-50: #fef2f2;
+  --red-300: #fca5a5;
+  --red-600: #b91c1c;
+  --red-950: #3a1418;
+
+  /* One number for the sticky bar, anchor offsets and the sub-nav. The strip above
+     the bar scrolls away, so it is not counted. */
+  --header-height: 4rem;
+
+  /* One height for every control; 44px is also the touch floor. */
+  --control-height: 2.75rem;
+
+  /* Space reserved under the page for the phone action rail; zero where the rail is hidden. */
+  --rail-height: 4rem;
+
+  /* One stacking order, named by what sits at each step, so layers are compared by
+     name rather than by a number picked on the spot. */
+  --layer-behind: -1;
+  --layer-base: 0;
+  --layer-sticky: 30;
+  --layer-dropdown: 40;
+  --layer-sticky-nav: 50;
+  --layer-overlay: 60;
+  --layer-modal: 70;
+  --layer-toast: 80;
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  /* Stock easings read too weak at 150-200ms; this one curve is used everywhere. */
+  --ease-quart-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Shapes here, colours in the stops below, so each is set once. */
+  --surface-inverse-wash: linear-gradient(
+    140deg,
+    var(--wash-1) 0%,
+    var(--wash-2) 55%,
+    var(--wash-3) 100%
+  );
+  --surface-scrim: linear-gradient(
+    100deg,
+    var(--scrim-1) 0%,
+    var(--scrim-2) 50%,
+    var(--scrim-3) 100%
+  );
+  --grid-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  /* A fixed tile size, so the texture density matches on short and tall headers. */
+  --grid-size: 2.5rem;
+
+  /* Chrome and Safari paint autofilled fields over background-color; a field-sized
+     inset shadow covers it. */
+  --autofill-cover: 0 0 0 100px var(--surface-field) inset;
+
+  /* Each band carries its own ink, so type is set against the band, not the page. */
+  --band-navy: var(--navy-800);
+  --band-black: #000000;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 5rem;
+    --rail-height: 0rem;
+  }
+}
+
+/* The site has one palette; `color-scheme` keeps form controls and scrollbars light
+   for visitors in dark mode. */
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--iron-50);
+  --surface-field: #ffffff;
+  /* The sticky header lets the page show through; a flat surface token cannot
+     do that, so the veil is its own value. */
+  --surface-veil: rgba(255, 255, 255, 0.88);
+  --surface-inverse: var(--navy-800);
+  --header-bg: #ffffff;
+  --wash-1: var(--navy-900);
+  --wash-2: var(--navy-800);
+  --wash-3: var(--navy-700);
+  --scrim-1: rgba(17, 19, 47, 0.94);
+  --scrim-2: rgba(29, 32, 80, 0.82);
+  --scrim-3: rgba(39, 43, 103, 0.45);
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --band-sky: var(--sky-200);
+  --band-sky-ink: var(--navy-800);
+  --band-sky-body: var(--iron-900);
+  --band-sky-line: rgba(39, 43, 103, 0.35);
+
+  --ink: var(--iron-950);
+  --ink-body: var(--iron-800);
+  --ink-muted: var(--iron-600);
+  --ink-faint: var(--iron-500);
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: var(--navy-100);
+  --ink-inverse-faint: var(--navy-300);
+
+  --line: var(--iron-200);
+  --line-strong: var(--iron-300);
+  /* A control boundary is a UI boundary, so it answers to 3:1 rather than to
+     the hairline used between rows. */
+  --line-field: var(--iron-400);
+  --line-inverse: rgba(255, 255, 255, 0.14);
+  --line-inverse-strong: rgba(255, 255, 255, 0.45);
+
+  /* The one action that matters on a light ground: the navy of the logo, with
+     white type. */
+  --accent: var(--navy-800);
+  --accent-hover: var(--navy-900);
+  --accent-ink: #ffffff;
+  --accent-text: var(--navy-700);
+  /* Labels and rules on the dark bands. */
+  --accent-inverse: var(--tan-300);
+
+  /* The neutral button: black, the logo's third colour, for the second-most
+     important thing on a page. */
+  --action: var(--iron-900);
+  --action-hover: #000000;
+  --action-ink: #ffffff;
+
+  /* The tan fill, for the primary action on a dark band. Black type, because
+     white on tan fails. */
+  --tan: var(--tan-300);
+  --tan-hover: var(--tan-200);
+  --tan-ink: #000000;
+  /* Rating stars: tan reads on dark grounds only, so light takes the deep step. */
+  --star: var(--tan-600);
+
+  --danger: var(--red-600);
+  --danger-surface: var(--red-50);
+  --danger-ring: rgba(185, 28, 28, 0.2);
+
+  --focus: var(--navy-500);
+  --focus-inverse: var(--sky-200);
+  --field-ring: rgba(80, 88, 163, 0.2);
+  --selection: rgba(167, 213, 233, 0.7);
+  --placeholder-fill: var(--iron-100);
+  --brand-plate: #ffffff;
+  /* The dim the page takes while a menu sits open over it. */
+  --overlay: rgba(17, 19, 47, 0.4);
+  /* The lighter dim under the equipment panel. The panel opens on a hover, so
+     the page behind it is only set back, not taken away. */
+  --overlay-soft: rgba(17, 19, 47, 0.16);
+
+  --shadow-card: 0 1px 2px rgba(11, 13, 18, 0.04), 0 8px 24px -14px rgba(11, 13, 18, 0.18);
+  --shadow-card-hover: 0 4px 8px rgba(11, 13, 18, 0.06), 0 18px 40px -16px rgba(11, 13, 18, 0.28);
+}
+
+/* Dark bands are marked so the focus ring switches to the light step inside them. */
+.band-dark {
+  --focus: var(--focus-inverse);
+  --accent-text: var(--sky-200);
+  --selection: rgba(211, 181, 116, 0.45);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Set at the root rather than left to a body utility, so every portal and
+       overlay inherits the same rendering. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Clipped rather than hidden: hidden on a scroll container silently breaks
+       every sticky descendant, and the sticky header is one. */
+    overflow-x: clip;
+    /* The sticky header would otherwise land on top of every anchor target. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    overflow-x: clip;
+    /* Lets long tokens like emails and model numbers wrap instead of pushing the page sideways. */
+    overflow-wrap: break-word;
+  }
+
+  /* Lets flex and grid children shrink below their content, so one long label cannot widen the column.
+     :where() keeps the specificity at zero so any utility still wins. */
+  :where(.flex, .grid) > * {
+    min-width: 0;
+  }
+
+  /* Anchor targets clear the header on their own too, so a jump lands the
+     heading in view whether or not the browser honors scroll-padding. */
+  section[id],
+  article[id],
+  h2[id],
+  h3[id],
+  /* A failed submit moves focus to the first field that needs work; without this
+     the browser can park it directly under the sticky header. */
+  .field {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight text-ink;
+  }
+
+  /* The top two levels use the extra-bold upright cut; .display adds the italic. */
+  h1,
+  h2 {
+    @apply font-extrabold;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    /* A model number or a long hyphenated term is otherwise wide enough to push
+       a display heading past the viewport on a phone. */
+    overflow-wrap: anywhere;
+    min-width: 0;
+    /* Even lines instead of a stranded last word wherever the engine can. */
+    text-wrap: balance;
+  }
+
+  /* The heading above balances its lines; body copy takes the cheaper rule that
+     only protects the last line, so a paragraph never ends on one short word. */
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--ink);
+  }
+
+  /* Every clickable tag, so the affordance never depends on a class. touch-manipulation
+     drops the tap delay; the press states below replace the tap highlight. */
+  a,
+  button,
+  summary,
+  [role='button'],
+  label {
+    @apply touch-manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  summary,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  /* Icons never shrink: a squeezed glyph renders as an empty block. The header quote
+     button, which hides its label below sm, is the tightest case. */
+  :where(a, button, summary, label, [role='button']) svg {
+    flex-shrink: 0;
+  }
+
+  /* The outline offset is transparent so one focus ring reads on light and dark bands.
+     Selectors name their tags so every control is covered. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  details:focus-visible,
+  [role='button']:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Default press feedback: links dim and boxes scale (transform does nothing on an inline box).
+     :where() keeps these beatable by utilities and by .btn's own press. */
+  a:where(:not(.btn)):active {
+    opacity: 0.85;
+  }
+
+  button:where(:not(.btn)):active,
+  summary:active,
+  [role='button']:where(:not(.btn)):active {
+    transform: scale(0.97);
+  }
+
+  /* The hover fallback for anything that does not name its own: a link in prose,
+     the wordmark, the skip link. */
+  a:where(:not(.btn)):hover,
+  button:where(:not(.btn)):hover,
+  summary:hover,
+  [role='button']:where(:not(.btn)):hover {
+    color: var(--accent-text);
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: var(--autofill-cover);
+    box-shadow: var(--autofill-cover);
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Motion is removed, not shortened, in one query; the smooth scroll goes back to a jump here. */
+  @media (prefers-reduced-motion: reduce) {
+    /* The placeholder's fade is dropped entirely, since a fade that runs at all shows the grey a
+       frame late. It comes first because the blanket rule below would swallow it. */
+    .skeleton-in {
+      animation: none !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      /* Staggered entrances lose their delays too, or the items would still
+         trickle in one by one with the travel removed. */
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  /* 80rem of content at the widest, which is the 1280px measure the design
+     sets inside a 1440px frame, with the gutters outside it. */
+  .container-page {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
+  }
+
+  /* The extra-bold italic headline voice, closest to the wordmark on the sign. Use it for
+     a band's one statement, never for a heading in a list. */
+  .display {
+    @apply font-display font-extrabold italic tracking-tight;
+    line-height: 1.04;
+  }
+
+  /* The short tan rule the design sets before an eyebrow on a dark band. */
+  .eyebrow-rule {
+    @apply flex items-center gap-3;
+  }
+
+  .eyebrow-rule::before {
+    content: '';
+    @apply block h-0.5 w-6 shrink-0 bg-[color:var(--tan)];
+  }
+
+  /* The tan rule runs through the light sections too. It is decoration, so it does not
+     need text contrast on white. */
+  .eyebrow {
+    @apply flex items-center gap-3 font-display text-xs font-bold uppercase tracking-eyebrow text-accent-text;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply block h-[3px] w-8 shrink-0 bg-[color:var(--tan-400)];
+  }
+
+  /* The strip scrolls away with the page, which is why --header-height does not count it. */
+  .utility-bar {
+    @apply bg-[color:var(--band-black)] text-ink-inverse;
+  }
+
+  .utility-bar a {
+    @apply inline-flex items-center gap-2 whitespace-nowrap transition-colors duration-fast hover:text-ink-inverse;
+  }
+
+  /* The safe-area padding clears the phone home indicator. --rail-height must change
+     with this rule. */
+  .action-rail {
+    @apply fixed inset-x-0 bottom-0 z-sticky border-t border-line bg-surface-raised lg:hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .fact-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .fact-table th,
+  .fact-table td {
+    @apply border-b border-line py-3 pr-6 align-top leading-relaxed last:pr-0;
+  }
+
+  .fact-table thead th {
+    @apply font-display text-xs font-bold uppercase tracking-eyebrow text-ink-muted;
+  }
+
+  .fact-table tbody th {
+    @apply font-display font-bold text-ink;
+  }
+
+  .fact-table td {
+    @apply text-ink-muted;
+  }
+
+  /* The transparent border keeps every variant the same height. transform is transitioned
+     so the press scale animates. */
+  /* Labels are Title Case in the source (what screen readers and copies carry) and
+     drawn in capitals here. */
+  .btn {
+    @apply inline-flex min-h-control select-none items-center justify-center gap-2 rounded border-2 border-transparent text-center font-display text-[0.8125rem] font-bold uppercase leading-none tracking-[0.06em] transition-[color,background-color,border-color,transform] duration-fast ease-quart-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-lg {
+    @apply min-h-[3rem] px-6 py-3 text-sm;
+  }
+
+  .btn-md {
+    @apply px-5 py-2;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-ink hover:bg-accent-hover;
+  }
+
+  .btn-action {
+    @apply bg-action text-action-ink hover:bg-action-hover;
+  }
+
+  /* The secondary action on a light ground: the primary's colour as a frame. */
+  .btn-outline {
+    @apply border-accent bg-surface-raised text-accent-text hover:bg-surface-sunken;
+  }
+
+  /* A quiet frame, for controls that are not a call to action: filter chips,
+     the copy button, the undo. */
+  .btn-quiet {
+    @apply border-line-field bg-surface-raised text-ink-body hover:border-ink-faint hover:bg-surface-sunken;
+  }
+
+  /* The primary action on a dark band: a tan fill with black type. */
+  .btn-tan {
+    @apply bg-[color:var(--tan)] text-[color:var(--tan-ink)] hover:bg-[color:var(--tan-hover)];
+  }
+
+  /* The secondary action on a dark band, outlined in the logo's sky. */
+  .btn-sky-outline {
+    @apply border-[color:var(--sky-200)] text-ink-inverse hover:bg-white/10;
+  }
+
+  /* The actions on the tan band: the same navy pair, which clears contrast on
+     tan where white type would not. */
+  .btn-on-tan {
+    @apply bg-[color:var(--navy-800)] text-white hover:bg-[color:var(--navy-900)];
+  }
+
+  .btn-on-tan-outline {
+    @apply border-[color:var(--navy-800)] text-[color:var(--navy-800)] hover:bg-white/25;
+  }
+
+  .card {
+    @apply rounded-md border border-line bg-surface-raised;
+  }
+
+  /* Only linked cards lift: a hover on a static card promises a click it cannot keep.
+     hover: is gated by hoverOnlyWhenSupported, so a tap does not stick. */
+  /* The edge turns tan as the card lifts, so the hover answers in the brand's
+     accent rather than in shadow alone. */
+  .card-lift {
+    @apply transition-[box-shadow,transform,border-color] duration-base ease-quart-out hover:-translate-y-0.5 hover:border-[color:var(--tan)] hover:shadow-card-hover;
+  }
+
+  .field-label {
+    @apply block select-none font-display text-xs font-bold uppercase tracking-eyebrow text-ink-muted;
+  }
+
+  /* Fields own their whole focus look (border plus halo), so outline-none keeps the
+     global ring off them. 16px is the floor: smaller and iOS zooms on focus. */
+  /* min-w-0 lets a select shrink below its longest option, so the form never outgrows
+     the screen. */
+  .field {
+    @apply min-h-control w-full min-w-0 rounded border border-line-field px-4 py-2 text-ink transition-[border-color,box-shadow] duration-fast placeholder:text-ink-faint hover:border-ink-faint focus:border-focus;
+    /* The floor is absolute rather than relative, so a page set at a smaller
+       root size still hands iOS a field it will not zoom into. */
+    font-size: max(1rem, 16px);
+    background-color: var(--surface-field);
+    /* A transparent outline is reserved at rest, so focus colours it without moving the text. */
+    outline: 2px solid transparent;
+    outline-offset: 1px;
+  }
+
+  .field:focus-visible {
+    outline-color: var(--focus);
+  }
+
+  /* Invalid is never color alone: the border turns, and the field carries
+     aria-invalid with a message and a marker beside it. */
+  .field[aria-invalid='true'] {
+    @apply border-danger focus:border-danger focus:ring-danger-ring;
+  }
+
+  /* The slot is held whether or not there is a message, so the first error on a
+     form does not push every field below it down the page. */
+  .field-error {
+    @apply flex min-h-[1.25rem] items-start gap-2 text-sm font-medium text-danger;
+  }
+
+  .field-hint {
+    @apply text-sm leading-relaxed text-ink-muted;
+  }
+
+  /* Restyles the closed select only, with the site's chevron; the native option list stays.
+     Extra right padding keeps a long option from running under the chevron. */
+  .field-select {
+    @apply cursor-pointer appearance-none pr-11;
+  }
+
+  /* Centred on the first line's box, so the icon stays aligned however many lines follow. */
+  .icon-lead {
+    @apply flex h-5 shrink-0 items-center;
+  }
+
+  /* An icon is 17px and a finger is not. The control holds the shared 44px
+     floor in both directions whatever the glyph inside it measures. */
+  .icon-btn {
+    @apply inline-flex min-h-control min-w-control select-none items-center justify-center rounded transition-[color,background-color,transform] duration-fast active:scale-95;
+  }
+
+  .field-select-chevron {
+    @apply pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-faint;
+  }
+
+  .prose-body {
+    @apply max-w-prose leading-relaxed text-ink-muted;
+  }
+
+  /* One scrolling row on narrow screens. The negative margin runs it to the edge so a
+     cut-off chip reads as scrollable. */
+  .chip-rail {
+    @apply -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-x-visible sm:px-0 sm:pb-0;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .chip-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The rail pulls out by each link's padding so the words, not the hover fills, line
+     up with the page edge. */
+  .jump-rail {
+    @apply px-2 sm:-mx-3 sm:px-0;
+  }
+
+  .jump-link {
+    @apply shrink-0 whitespace-nowrap rounded px-3 py-2 font-display text-sm font-bold text-ink-muted transition-colors duration-fast hover:bg-surface-sunken hover:text-ink;
+  }
+
+  /* Mixed case on the quiet frame, so a row of thirteen reads as choices rather than
+     calls to action. */
+  .chip {
+    @apply inline-flex min-h-[2.5rem] shrink-0 select-none items-center whitespace-nowrap rounded border border-line-field bg-surface-raised px-4 font-display text-sm font-bold text-ink-body transition-colors duration-fast hover:border-ink-faint hover:bg-surface-sunken;
+  }
+
+  .chip[aria-pressed='true'] {
+    @apply border-transparent bg-action text-action-ink hover:bg-action-hover;
+  }
+
+  /* content-visibility skips off-screen sections at load; `auto` keeps their last height, so scrolling back moves nothing.
+     Never put it on an anchor target: the fragment scroll is computed before the section is measured. */
+  .section-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--section-intrinsic, 32rem);
+  }
+
+  /* The fill that holds an image's box from first paint until the file decodes,
+     so the space is never an empty hole while the network runs. */
+  .media-frame {
+    @apply overflow-hidden bg-placeholder;
+  }
+
+  /* The lockup is drawn for a light ground, so it gets a white plate, which also holds
+     the box before the file decodes. */
+  .brand-plate {
+    @apply flex items-center justify-center rounded bg-brand-plate p-5;
+  }
+
+  /* A product shot photographed or cut out on white keeps its white, so the
+     tile reads as a catalog plate rather than a hole. */
+  .product-plate {
+    @apply flex items-center justify-center overflow-hidden bg-white;
+  }
+
+  /* The sky band: the stat strip. */
+  .band-sky {
+    background-color: var(--band-sky);
+    color: var(--band-sky-body);
+  }
+
+  /* The tan band: the closing call to action. A brand surface, tan with dark
+     type. */
+  .band-tan {
+    background-color: var(--tan-300);
+    color: var(--iron-950);
+  }
+
+  /* The tan stripe the footer opens with. */
+  .tan-stripe {
+    border-top: 6px solid var(--tan-300);
+  }
+
+  /* Entrances for elements that appear in place after an interaction: opacity
+     plus a small offset, never from a point, always under 300ms. */
+  .rise-in {
+    animation: rise-in var(--duration-base) var(--ease-quart-out) both;
+  }
+
+  .drop-in {
+    animation: drop-in var(--duration-base) var(--ease-quart-out) both;
+  }
+
+  .pop-in {
+    animation: pop-in var(--duration-fast) var(--ease-quart-out) both;
+  }
+
+  /* The page entrance on a navigation: a little slower than a control's, while the
+     header and footer stay put. */
+  .page-in {
+    animation: page-in 280ms var(--ease-quart-out) both;
+  }
+
+  /* A photograph below the first screen fades in once it has decoded, rather
+     than snapping in over its placeholder a row at a time. */
+  .photo-reveal:not([data-loaded]) {
+    opacity: 0;
+  }
+
+  /* An animation rather than a transition, so it does not fight the zoom some
+     cards give their photo on hover, which owns the transition. */
+  .photo-reveal[data-loaded] {
+    animation: fade-in 320ms var(--ease-quart-out) both;
+  }
+
+  /* For a covering layer - a dim, a scrim - which fades where an element
+     would travel. */
+  .fade-in {
+    animation: fade-in var(--duration-base) var(--ease-quart-out) both;
+  }
+
+  /* `both` holds it at zero opacity through the delay, so a warm-cache load shows no grey. */
+  .skeleton-in {
+    animation: fade-in var(--duration-base) var(--ease-quart-out) 200ms both;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,18 +1,16 @@
-/**
- * The black band at the foot of every page: the logo on its white pill and
- * what the company does, three short columns of destinations with tan heads,
- * the three yards, and the legal line.
- *
- * The yards are here as well as on the home and contact pages because the
- * address and the number of the nearest yard are what a visitor comes to the
- * bottom of a page for, whichever page they are on.
- */
 import { Link } from 'react-router-dom';
 import { Facebook } from 'lucide-react';
 import Logo from './Logo';
-import { addressOf, company, mainPhone, mapHref, phoneHref, telHref } from '../../content/company';
-import { iconSize } from '../../lib/icon-size';
-import { currentYear } from '../../lib/local-time';
+import {
+  addressOf,
+  company,
+  mainPhone,
+  mapHref,
+  phoneHref,
+  telHref,
+} from '../../constants/company/CompanyConstants';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
+import { currentYear } from '../../utils/time/LocalTimeUtility';
 
 const columns = [
   {

@@ -1,22 +1,8 @@
 import { AlertCircle, ChevronDown } from 'lucide-react';
-import { iconSize } from '../../lib/icon-size';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * One label, one control, one message slot, at one rhythm - and the control
- * itself, so every field on the site is the same field. Defining it once is what
- * keeps the contact form and the quote form from drifting apart the first time
- * one of them is touched.
- *
- * Guidance goes in the hint below the control rather than in a placeholder,
- * because a placeholder is gone the moment there is anything in the field, which
- * is exactly when someone is still deciding whether they answered it properly.
- *
- * The message slot is reserved whether or not there is a message. Collapsing it
- * would move every field below the one that failed at the moment the reader is
- * reading it. Because the slot is always there, the forms around a field keep
- * their own gaps small: the slot is already most of the space between one
- * field and the next.
- */
+// Guidance goes in the hint, not a placeholder, which disappears once the field has text.
+// The message slot is always reserved so an error never pushes the fields below it down.
 export default function FormField({
   id,
   name,
