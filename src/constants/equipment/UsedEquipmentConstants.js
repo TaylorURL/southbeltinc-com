@@ -1,11 +1,5 @@
-/**
- * Used equipment for sale, as the company lists it. Inventory changes daily, so
- * this list is a snapshot and the page says so; a listing that has sold comes
- * out of this file rather than being marked.
- *
- * Every listing is sold as-is, where-is, under the disclaimer below, which is
- * the company's own wording.
- */
+// A snapshot of the listings: delete a sold listing rather than marking it.
+// The disclaimer is the company's own wording.
 
 export const usedDisclaimer =
   'This item is offered as-is, where-is with no warranty or guarantee implied or expressed. Southbelt Repair and Supply Inc. makes no warranties or claims regarding the condition, completeness, or performance of the item.';

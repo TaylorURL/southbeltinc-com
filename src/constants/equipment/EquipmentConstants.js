@@ -1,27 +1,5 @@
-/**
- * The equipment Southbelt builds and sells, as an index: what each machine is
- * called, which group it is filed under, the one line that describes it, its
- * photo, and its brochure.
- *
- * The specifications are a separate module, EquipmentSpecConstants.js, because they
- * are read in different places at different times. The header's equipment
- * panel and the home page name the machines on every visit, so this list is in
- * the bundle the first screen loads; the spec tables are only ever read by
- * /equipment/:slug, which is a chunk of its own.
- *
- * `brand` is the maker the Product structured data names, and is left off where
- * the company's own pages do not say who makes the machine.
- *
- * `slug` is a permanent URL. Add and retire them; renaming one breaks every
- * link already pointing at it. `name` is Title Case, because it renders as a
- * card heading, an `h1`, and the subject line of a quote email. `summary` is a
- * sentence. `menuLine` is the few words the header's equipment panel sets under
- * the name, which has room for a fact rather than a sentence.
- *
- * Every figure in a summary or a menu line is one the company publishes on its own pages or
- * in the brochure linked beside it. A figure the sources disagree on is left
- * out rather than picked.
- */
+// `slug` is a permanent URL: add and retire, never rename. Specs live in EquipmentSpecConstants so they load only on the detail page.
+// Use only figures the company publishes, and leave out any the sources disagree on.
 
 export const equipmentGroups = [
   {

@@ -1,11 +1,4 @@
-/**
- * The brands Southbelt is associated with, in the order its own site shows
- * them. Each logo is the maker's mark as the company already publishes it,
- * cut to WebP under public/brand/partners.
- *
- * `featured` marks the six the home page row shows; the parts page shows all
- * of them.
- */
+// In the order the company's own site shows them; `featured` marks the six in the home page row.
 
 export const brands = [
   { slug: 'paragon', name: 'Paragon', featured: true },

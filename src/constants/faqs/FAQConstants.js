@@ -1,11 +1,5 @@
-/**
- * Questions customers ask before they call, answered on the home page. These
- * are also published as FAQ structured data, so each answer is written to stand
- * on its own: a search result may show it without the surrounding page.
- *
- * They are the questions the company answers on its own site, with the answers
- * kept to what the company states there.
- */
+// Also published as FAQ structured data, so each answer must make sense on its own.
+// Keep answers to what the company states on its own site.
 
 export const faqs = [
   {

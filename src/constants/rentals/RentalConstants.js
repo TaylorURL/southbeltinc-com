@@ -1,11 +1,4 @@
-/**
- * The rental fleet, the way the rental application lists it, and the questions
- * people ask before renting.
- *
- * `name` is what the request form offers and what the email carries, so it is
- * Title Case and matches what the rentals desk calls each unit. `note` is an optional line under the name. `detail` points
- * at the equipment page where the unit is also sold, when there is one.
- */
+// `name` must match what the rentals desk calls each unit: it is what the form offers and the email carries.
 
 export const rentalFleet = [
   {

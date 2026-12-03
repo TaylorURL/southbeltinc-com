@@ -1,20 +1,5 @@
-/**
- * The specification behind each machine in equipment.js, read only by the
- * detail route. Each entry is keyed by the machine's slug.
- *
- * - `intro` is prose, a paragraph per string.
- * - `figures` are the three or four numbers a buyer looks for first, printed
- *   large above the spec tables. Each is a figure the company publishes.
- * - `sections` are the spec tables, in the order the brochure lists them. An
- *   item is one line of the spec, sentence case, as the brochure states it.
- * - `notes` are short caveats printed under the tables, used where the
- *   company's own sources disagree and the figure is left for the quote.
- * - `related` names other slugs worth showing beside this one.
- *
- * Nothing here is a value the company has not published. Where the website and
- * the brochure list different things, the brochure is the fuller source and is
- * what the tables follow.
- */
+// Keyed by machine slug and read only by the detail route.
+// Use only published values; where the website and the brochure differ, follow the brochure.
 
 const bp14Core = [
   {

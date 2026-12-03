@@ -1,12 +1,5 @@
-/**
- * Every photograph the site shows, cut to WebP at the widths listed. The cuts
- * are made from the company's own originals, so the width and height here are
- * the original's: an `img` given them reserves the right box before the file
- * arrives, whichever cut the browser picks.
- *
- * A name is the file stem under public/photos. Adding a photo means cutting it
- * at these widths and adding a line here; nothing else hard-codes a path.
- */
+// Width and height are the original's, so an img reserves the right box whatever cut loads.
+// A new photo needs cutting at these widths plus a line here.
 const photos = {
   'crew-under-plant': { widths: [480, 800, 1200, 1600], width: 4480, height: 6720 },
   'bp-14-plant': { widths: [480, 800, 1200, 1600], width: 4160, height: 2340 },

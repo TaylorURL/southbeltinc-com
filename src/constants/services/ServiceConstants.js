@@ -1,23 +1,5 @@
-/**
- * The services list drives the services page, the services column of the
- * header, and the topic a service request is filed under, so a service added
- * here shows up in all three.
- *
- * `slug` is the anchor a customer lands on from search results and from the
- * menus, so renaming one breaks inbound links. Add and retire slugs; do not
- * rewrite them.
- *
- * Each service carries its own `cta`, because a button built from the service
- * name reads badly for the longer ones, and its `topic`, which is the subject a
- * request opened from that button is filed under. `groups` are the lists the
- * service page sets beside the prose; each has a Title Case heading and
- * sentence-case items. `link` is an optional second way in, beside the button.
- *
- * The order is the order of emphasis. The services marked `featured` are the
- * ones the company leads with, so they come first here, open the services
- * page, and are the cards the home page carries under the hero, each with the
- * short `eyebrow` that sits over its name there.
- */
+// Drives the services page, the header column and request topics. `slug` is an inbound anchor: add and retire, never rename.
+// The order is emphasis; the `featured` ones lead the page and fill the home cards.
 
 import { company } from '../company/CompanyConstants.js';
 

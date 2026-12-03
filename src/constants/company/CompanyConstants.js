@@ -1,28 +1,9 @@
 /* global process */
-/**
- * Every business fact the site states lives here, so a detail that changes -- a
- * phone number, a yard, an email desk -- is one edit rather than a search across
- * pages.
- *
- * An empty value is the way a fact that is not established yet is held. The
- * header, footer, About page, and contact page each test a field before
- * rendering it, so a blank leaves no empty heading or dead "Hours:" label
- * behind, and filling it in is all it takes for the UI to appear. Never put a
- * plausible value in a field to fill it: it will be published as fact.
- */
+// Every business fact the site states, so a change is one edit.
+// Leave an unknown fact empty (the UI hides blanks); never fill in a plausible value, because it will be published as fact.
 
-/**
- * The origin the site is served from. It has to match the domain in the browser
- * bar, because it is what canonical tags, Open Graph URLs, the sitemap, and the
- * structured data all point at. A canonical naming a domain that does not serve
- * the page tells a crawler to index the other domain instead, which is how a
- * live site disappears from search results.
- *
- * Set `VITE_SITE_URL` in the host's environment to move the site to another
- * domain without a code change. The guard keeps this readable from both Vite,
- * which rewrites `import.meta.env` at build time, and plain Node, which runs the
- * sitemap script and has no such object.
- */
+// Must match the served domain: canonicals that name another domain drop this site from search.
+// Set VITE_SITE_URL to change it; the guard lets plain Node (the sitemap script) read this too.
 const buildEnv = (typeof import.meta === 'object' && import.meta.env) || {};
 const nodeEnv = (typeof process === 'object' && process.env) || {};
 const siteUrl = (
@@ -31,14 +12,8 @@ const siteUrl = (
   'https://southbelt.taylorurl.com'
 ).replace(/\/$/, '');
 
-/**
- * Whether search engines may index the site. This is the one switch: it sets
- * the robots meta every route writes, the meta in the static shell, and the
- * Disallow line in robots.txt. It stays off while the site is served from a
- * domain that is not the company's own, so the copy there never competes with
- * southbeltinc.com in results. Flip it with `VITE_SITE_INDEXABLE=true` in the
- * host's environment once the site answers at southbeltinc.com.
- */
+// The one indexing switch, for the route robots meta, the shell meta and robots.txt.
+// Keep it off until the site answers at southbeltinc.com, then set VITE_SITE_INDEXABLE=true.
 const indexFlag = buildEnv.VITE_SITE_INDEXABLE ?? nodeEnv.VITE_SITE_INDEXABLE;
 export const indexable = String(indexFlag ?? 'false') === 'true';
 
@@ -52,21 +27,14 @@ export const company = {
   /** The year the company started servicing batch plants. */
   foundedYear: 2002,
 
-  /**
-   * Three desks, each with its own inbox. A request is addressed by what it is
-   * about, so a plant quote lands with the people who price plants.
-   */
+  // A request goes to the desk for its topic, so a plant quote reaches the people who price plants.
   email: {
     sales: 'sales@southbeltinc.com',
     quotes: 'quotes@southbeltinc.com',
     rentals: 'rentals@southbeltinc.com',
   },
 
-  /**
-   * The three yards. The first is headquarters, and its phone is the main
-   * number everywhere a single number is shown. `blurb` is the line the company
-   * uses for each yard.
-   */
+  // The first yard is headquarters; its phone is the main number. `blurb` is the company's own line.
   locations: [
     {
       slug: 'houston',
@@ -112,19 +80,11 @@ export const company = {
     },
   ],
 
-  /**
-   * Where the work goes. Stated by the company as Texas and the rest of the
-   * United States, with Houston's reach named as far as Louisiana.
-   */
   serviceArea: ['Texas', 'Louisiana', 'United States'],
 
-  /**
-   * `{ days, hours }` pairs. Empty on purpose: the sources disagree, and the
-   * company has to say which hours are right before any are published.
-   */
+  // Empty on purpose: the sources disagree, and the company must confirm its hours first.
   hours: [],
 
-  /** Memberships a buyer can check. */
   memberships: [
     {
       name: 'Texas Aggregates & Concrete Association',
