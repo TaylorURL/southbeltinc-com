@@ -80,9 +80,7 @@ export default function Parts() {
       </PageHeader>
 
       <div className="container-page flex flex-col gap-6 py-10 lg:py-14">
-        {/* Search leads, because a visitor who knows the part name is the one with
-            the shortest path to a quote. The count sits beside it so a filter that
-            narrows to nothing says so before the reader scrolls to find out. */}
+        {/* The count sits beside search so a filter that matches nothing says so at once. */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-xs">
             <Search
@@ -108,9 +106,8 @@ export default function Parts() {
           </p>
         </div>
 
-        {/* Thirteen filters left to wrap stack many rows deep on a phone and
-            push the catalog below the fold. The rail holds them to one
-            scrolling row at that width. */}
+        {/* One scrolling row on phones, so thirteen filters do not push the catalog below
+           the fold. */}
         <div className="chip-rail items-center">
           <button
             type="button"

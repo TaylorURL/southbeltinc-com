@@ -29,12 +29,8 @@ const trail = [
 
 const jsonLd = [breadcrumbSchema(trail), ...equipment.map(equipmentSchema)];
 
-/**
- * The columns a group's cards sit in. Three across leaves a lone card under a
- * row of three when a group holds four, and an empty third of the row when it
- * holds two. So four sit four across where there is room, two by two where
- * there is not, and two sit side by side as wider cards with a wider photo.
- */
+// Four cards sit four across (two by two when narrow) and two sit side by side as wide cards;
+// three across would leave gaps.
 const gridFor = (count) => {
   if (count % 3 === 0) return 'sm:grid-cols-2 lg:grid-cols-3';
   if (count % 4 === 0) return 'sm:grid-cols-2 xl:grid-cols-4';
@@ -65,9 +61,7 @@ export default function Equipment() {
         </div>
       </PageHeader>
 
-      {/* Sticks under the header so the jump list is still reachable from the
-          bottom of a long page. It sits a layer below the header and clears
-          the header's own height, so the two stack rather than overlap. */}
+      {/* Sticks under the header, one layer below it, so the jump list stays reachable. */}
       <nav
         className="sticky top-header z-sticky border-b border-line bg-surface-veil backdrop-blur"
         aria-label="Equipment Groups"

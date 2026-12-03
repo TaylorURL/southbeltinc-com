@@ -1,17 +1,5 @@
-/**
- * The policy states what the site does, so it is only correct while the code
- * matches it. Three things carry information today: the request forms and
- * quote buttons, which compose an email in the visitor's own mail program; the
- * quote list, which stays in their browser; and the one script in
- * index.html that does send data off the page, the error reporter. There is no
- * analytics. Anything else wired in - a counter, a form backend, an embedded
- * map, a chat widget - is described here in the same edit.
- *
- * The question the page exists to answer is which of those leave the browser
- * and where they go, and that is a table rather than six paragraphs to read in
- * order. It leads, and the prose under it is where a reader goes for the one
- * row they came about.
- */
+// The policy must match what the code does. Describe any new tracker, form backend,
+// map or widget here in the same change.
 import PageHeader from '../../components/page-bands/PageHeader';
 import { company } from '../../constants/company/CompanyConstants';
 import { useSeo } from '../../hooks/seo/useSEO';

@@ -142,10 +142,8 @@ function EquipmentPage({ item, specs }) {
             <h2 id="specifications" className="text-xl">
               Specifications
             </h2>
-            {/* Two columns that each run their own length, rather than a grid
-                whose rows take the height of the longer card and leave the
-                shorter one half empty. Reading order runs down the first column
-                and then the second, as the brochure does. */}
+            {/* Two columns that run their own length, not a grid, so a short card is not
+               stretched; reading order matches the brochure. */}
             <div className="flex flex-col gap-5 md:-mb-5 md:block md:columns-2 md:gap-5">
               {specs.sections.map((section) => (
                 <div

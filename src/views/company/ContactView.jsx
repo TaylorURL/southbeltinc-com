@@ -37,10 +37,8 @@ const desks = [
 
 export default function Contact() {
   const [params] = useSearchParams();
-  // A link from elsewhere on the site names the topic, so the form opens
-  // already addressed to the desk that handles it. Keyed on it, so following a
-  // second topic link from this page readdresses the form rather than keeping
-  // the first one.
+  // Opens on the topic a link names, and is keyed on it so a second topic link
+  // readdresses the form.
   const topic = topicByValue[params.get('topic')] ? params.get('topic') : '';
   return <ContactPage key={topic} initialTopic={topic} />;
 }

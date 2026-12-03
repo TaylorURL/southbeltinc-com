@@ -1,10 +1,5 @@
-/**
- * Everything stated here is something the company says about itself: the
- * founding year, the three decades of experience, the customers it names, the
- * mission in its own words, and the reviews quoted as written. Counts and
- * dates come from `company`, so the page and the structured data cannot
- * disagree.
- */
+// State only what the company says about itself. Counts and dates come from `company`
+// so the page and the structured data agree.
 import { Star } from 'lucide-react';
 import CallToAction from '../../components/page-bands/CallToAction';
 import LocationCards from '../../components/locations/LocationCards';

@@ -69,9 +69,7 @@ export default function QuoteRequest() {
                 </p>
               )}
             </div>
-            {/* Undo rather than a confirmation dialog: the action is one click to
-                reverse, so making every visitor confirm it costs more than the
-                mistake does. */}
+            {/* Undo rather than a confirm dialog: the action is one click to reverse. */}
             <div className="flex flex-col gap-3 sm:flex-row">
               {cleared && (
                 <button
@@ -183,9 +181,8 @@ export default function QuoteRequest() {
               <h2 id="contact-heading" className="text-2xl">
                 Where to Send the Quote
               </h2>
-              {/* noValidate hands the messages to the form rather than to the
-                  browser, so every field explains itself the same way in every
-                  browser. */}
+              {/* noValidate hands the messages to the form, so every field explains itself the
+                 same way in every browser. */}
               <form onSubmit={handleSubmit} noValidate className="card flex flex-col gap-4 p-6">
                 <FormErrorSummary errors={errors} labels={{ name: 'Name', email: 'Email' }} />
                 <ContactFields contact={contact} errors={errors} onChange={change} onBlur={blur} />
@@ -220,9 +217,8 @@ export default function QuoteRequest() {
                     <Mail size={iconSize.text} aria-hidden="true" />
                     Send Quote Request
                   </button>
-                  {/* The address is longer than the button, so it stays a
-                      caption below it. Inside the label it takes the button to
-                      two lines and gets split across them. */}
+                  {/* The address is longer than the button, so it is a caption below rather than
+                     splitting the label over two lines. */}
                   <p className="text-center text-sm text-ink-muted">
                     Opens your mail program addressed to{' '}
                     <span className="whitespace-nowrap font-medium text-ink-body">

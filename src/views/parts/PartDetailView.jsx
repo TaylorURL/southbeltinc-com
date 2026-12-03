@@ -36,11 +36,8 @@ export default function PartDetail() {
   return <PartPage key={part.slug} part={part} />;
 }
 
-/**
- * Keyed on the slug by its parent so that navigating between two parts remounts
- * the page. Without the remount, the quantity and details a visitor typed for
- * one part would carry over onto the next one they open.
- */
+// Keyed on the slug by its parent, so moving to another part remounts and drops the
+// quantity and details typed for the last one.
 function PartPage({ part }) {
   const { addItem, has } = useQuote();
   const [quantity, setQuantity] = useState(1);
@@ -213,10 +210,8 @@ function PartPage({ part }) {
         </div>
       </article>
 
-      {/* The page ground rather than the sunken surface, and no rule of its own:
-          the closing band below is tinted and ruled, and a second ruled band
-          straight above it reads as one block split by a double line. The space
-          and the heading are what open this section. */}
+      {/* The page ground and no rule: a second ruled band above the tinted closing band
+         reads as a double line. */}
       {related.length > 0 && (
         <section className="section-defer [--section-intrinsic:25.5rem]">
           <div className="container-page flex flex-col gap-8 py-14">

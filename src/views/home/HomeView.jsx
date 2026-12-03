@@ -30,8 +30,8 @@ export const metadata = {
 const stats = [
   { value: `Since ${company.foundedYear}`, label: 'Servicing concrete batch plants' },
   { value: '3 Texas Yards', label: 'Houston, San Marcos and Dallas' },
-  // The count rather than the three names, which ran to three lines in a
-  // quarter-width column and pushed its label out of line with the others.
+  // The count, not the three names, which wrapped to three lines and broke the
+  // row's alignment.
   { value: '3 Plant Models', label: 'BP-14, DP-12 and SBM-12, built in-house' },
   { value: '24/7', label: 'Repair availability' },
 ];
@@ -96,22 +96,11 @@ export default function Home() {
 
   return (
     <>
-      {/* The hero splits the way the design does: the type on the logo's navy,
-          the crew under a plant filling the right side to the screen's edge.
-          On a phone the photo follows the type rather than sitting behind it,
-          so the headline never has to fight a photograph for contrast.
-
-          The split is not down the middle, so the type cannot line up with the
-          page by sitting at the right of a half-width container the way the
-          page headers do. Its left padding is worked out from the section's
-          own width instead: half of it less half the container, plus the
-          container's gutter, which is where every heading below it starts. */}
+      {/* On a phone the photo follows the type, so the headline never sits on a photo.
+         The split is off-centre, so the left padding is worked out to line up with the container gutter. */}
       <section className="band-dark relative overflow-hidden bg-band-navy [container-type:inline-size]">
         <div className="lg:grid lg:min-h-[40rem] lg:grid-cols-[57fr_43fr]">
           <div className="container-page flex items-center py-14 sm:py-16 lg:mx-0 lg:max-w-none lg:py-24 lg:pl-[max(2rem,calc(50cqw_-_40rem))] lg:pr-16">
-            {/* Three steps of space, each on a container: label to title is the
-                tightest, title to lede is one step wider, and the actions sit a
-                step wider again. */}
             <div className="flex flex-col items-start gap-10">
               <div className="flex flex-col items-start gap-6">
                 <div className="flex flex-col items-start gap-5">
@@ -169,9 +158,7 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* The three services the company leads with, straight under the
-          figures, so they are the first thing past the hero. The cards come
-          from the services list, so a change there lands here too. */}
+      {/* The cards come from the services list, so a change there lands here too. */}
       <section className="border-b border-line">
         <div className="container-page flex flex-col gap-10 py-16 lg:py-24">
           <SectionHeading

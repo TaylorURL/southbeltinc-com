@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '../../hooks/seo/useSEO';
 
-/**
- * The host serves this route with a 200, because a single-page app answers
- * every path with the same shell. The noindex directive is what keeps those
- * soft-404 URLs out of the index, and no canonical is declared because the
- * route answers at every address that has no page.
- */
+// Served with a 200 like every path of the app, so noindex keeps it out of search.
+// No canonical, because it answers at every address that has no page.
 export const metadata = {
   title: 'Page Not Found: The Link May Be Old',
   description:

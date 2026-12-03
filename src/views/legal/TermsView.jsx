@@ -3,18 +3,7 @@ import { company, mainPhone, phoneHref } from '../../constants/company/CompanyCo
 import { usedDisclaimer } from '../../constants/equipment/UsedEquipmentConstants';
 import { useSeo } from '../../hooks/seo/useSEO';
 
-/**
- * The terms describe this website, not the service agreement behind a job. The
- * site takes no payment, opens no account, and ships nothing, so everything
- * below is about the pages and the catalog. A purchase order, a rental
- * agreement, or a service contract is signed separately and says what it
- * says; nothing here changes it.
- *
- * The one thing a reader is here to check is what pressing send commits them
- * to, so that is a table near the top rather than a paragraph six sections
- * down. The page ends on the three ways to reach a person, because a reader
- * who got to the bottom of the terms has a question the terms did not answer.
- */
+// Covers the website only; purchase orders, rentals and service contracts are separate agreements.
 export const metadata = {
   title: 'Terms of Use: This Site and Its Content',
   description:
@@ -122,9 +111,6 @@ export default function Terms() {
           </p>
         </section>
 
-        {/* New equipment and parts carry no price, and used equipment carries
-            one but no warranty. They are the same question - what does the
-            page commit to - so they are set as a pair. */}
         <section className="section-defer [--section-intrinsic:14rem] grid gap-6 sm:grid-cols-2">
           <h2 className="text-xl sm:col-span-2">Prices and descriptions</h2>
           <div className="flex flex-col gap-3">

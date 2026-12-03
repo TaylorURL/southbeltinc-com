@@ -44,18 +44,14 @@ export default function Services() {
         </div>
       </PageHeader>
 
-      {/* Sticks under the header so the jump list is still reachable from the
-          bottom of a page seven sections long, which is the only place a reader
-          is likely to want it. It sits a layer below the header and clears the
-          header's own height, so the two stack rather than overlap. */}
+      {/* Sticks under the header, one layer below it, so the jump list stays reachable on
+         this long page. */}
       <nav
         className="sticky top-header z-sticky border-b border-line bg-surface-veil backdrop-blur"
         aria-label="Services"
       >
         <div className="container-page">
-          {/* The rail keeps the seven names on one line at every width; on a phone
-              it scrolls instead of stacking into a block that would push the
-              first service off the screen. */}
+          {/* One scrolling row on phones, so the first service is not pushed off the screen. */}
           <div className="chip-rail jump-rail py-3">
             {services.map((service) => (
               <a key={service.slug} href={`#${service.slug}`} className="jump-link">
@@ -103,10 +99,8 @@ export default function Services() {
                 ))}
               </div>
 
-              {/* One card under another, at the column's full width. Side by side
-                  they were a quarter of the page each, and the longer lists ran
-                  to two and three lines an item. A list of short items splits
-                  into two columns inside its card instead. */}
+              {/* Cards stack at the column's full width; a list of short items splits into two
+                 columns inside its card. */}
               <div className="flex w-full flex-col gap-5">
                 {service.groups.map((group) => (
                   <div key={group.title} className="card flex flex-col gap-4 p-5">
