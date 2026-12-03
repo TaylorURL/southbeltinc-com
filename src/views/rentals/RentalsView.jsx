@@ -1,28 +1,28 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Mail } from 'lucide-react';
-import CallToAction from '../components/page-bands/CallToAction';
-import FaqList from '../components/faqs/FAQList';
-import PageHeader from '../components/page-bands/PageHeader';
-import SectionHeading from '../components/page-bands/SectionHeading';
-import Photo from '../components/photos/Photo';
-import ContactFields from '../components/forms/ContactFields';
-import FormErrorSummary from '../components/forms/FormErrorSummary';
-import FormField from '../components/forms/FormField';
-import SentRequest from '../components/forms/SentRequest';
-import { company } from '../constants/company/CompanyConstants';
+import CallToAction from '../../components/page-bands/CallToAction';
+import FaqList from '../../components/faqs/FAQList';
+import PageHeader from '../../components/page-bands/PageHeader';
+import SectionHeading from '../../components/page-bands/SectionHeading';
+import Photo from '../../components/photos/Photo';
+import ContactFields from '../../components/forms/ContactFields';
+import FormErrorSummary from '../../components/forms/FormErrorSummary';
+import FormField from '../../components/forms/FormField';
+import SentRequest from '../../components/forms/SentRequest';
+import { company } from '../../constants/company/CompanyConstants';
 import {
   rentalFaqs,
   rentalFleet,
   rentalFreight,
   rentalSteps,
   rentalTimeFrames,
-} from '../constants/rentals/RentalConstants';
-import { focusField, useContactForm } from '../hooks/forms/useContactForm';
-import { buildRentalRequest, useSentRequest } from '../services/requests/RequestEmailService';
-import { useSeo } from '../hooks/seo/useSEO';
-import { faqSchema } from '../utils/seo/StructuredDataUtility';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+} from '../../constants/rentals/RentalConstants';
+import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
+import { buildRentalRequest, useSentRequest } from '../../services/requests/RequestEmailService';
+import { useSeo } from '../../hooks/seo/useSEO';
+import { faqSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Equipment Rentals: Blowers, Tanks, an Auger and a Crane',

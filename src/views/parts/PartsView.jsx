@@ -1,19 +1,19 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Download, PackageSearch, Search } from 'lucide-react';
-import BrandRow from '../components/brands/BrandRow';
-import CallToAction from '../components/page-bands/CallToAction';
-import FaqList from '../components/faqs/FAQList';
-import PageHeader from '../components/page-bands/PageHeader';
-import PartCard from '../components/parts/PartCard';
-import { brands } from '../constants/brands/BrandConstants';
-import { company } from '../constants/company/CompanyConstants';
-import { partsFaqs } from '../constants/faqs/FAQConstants';
-import { categoryBySlug, partCategories } from '../constants/parts/PartCategoryConstants';
-import { searchParts } from '../constants/parts/PartConstants';
-import { fitDescription, useSeo } from '../hooks/seo/useSEO';
-import { faqSchema } from '../utils/seo/StructuredDataUtility';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+import BrandRow from '../../components/brands/BrandRow';
+import CallToAction from '../../components/page-bands/CallToAction';
+import FaqList from '../../components/faqs/FAQList';
+import PageHeader from '../../components/page-bands/PageHeader';
+import PartCard from '../../components/parts/PartCard';
+import { brands } from '../../constants/brands/BrandConstants';
+import { company } from '../../constants/company/CompanyConstants';
+import { partsFaqs } from '../../constants/faqs/FAQConstants';
+import { categoryBySlug, partCategories } from '../../constants/parts/PartCategoryConstants';
+import { searchParts } from '../../constants/parts/PartConstants';
+import { fitDescription, useSeo } from '../../hooks/seo/useSEO';
+import { faqSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * The catalog filters by query string, so the head follows the category in

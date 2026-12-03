@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useSeo } from '../hooks/seo/useSEO';
+import { useSeo } from '../../hooks/seo/useSEO';
 
 /**
  * The host serves this route with a 200, because a single-page app answers

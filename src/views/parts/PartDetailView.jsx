@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from 'lucide-react';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import CallToAction from '../components/page-bands/CallToAction';
-import FormField from '../components/forms/FormField';
-import PartCard from '../components/parts/PartCard';
-import NotFound from './NotFound';
-import { company } from '../constants/company/CompanyConstants';
-import { categoryBySlug } from '../constants/parts/PartCategoryConstants';
-import { equipmentBySlug } from '../constants/equipment/EquipmentConstants';
-import { serviceBySlug } from '../constants/services/ServiceConstants';
-import { partBySlug, parts } from '../constants/parts/PartConstants';
-import { useQuote } from '../context/quotes/QuoteContext';
-import { fitDescription, useSeo } from '../hooks/seo/useSEO';
-import { breadcrumbSchema, partSchema } from '../utils/seo/StructuredDataUtility';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import CallToAction from '../../components/page-bands/CallToAction';
+import FormField from '../../components/forms/FormField';
+import PartCard from '../../components/parts/PartCard';
+import NotFound from '../errors/NotFoundView';
+import { company } from '../../constants/company/CompanyConstants';
+import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
+import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
+import { serviceBySlug } from '../../constants/services/ServiceConstants';
+import { partBySlug, parts } from '../../constants/parts/PartConstants';
+import { useQuote } from '../../context/quotes/QuoteContext';
+import { fitDescription, useSeo } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema, partSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /** Head metadata for one part page, built from the catalog entry it renders. */
 export const metadata = (part) => ({

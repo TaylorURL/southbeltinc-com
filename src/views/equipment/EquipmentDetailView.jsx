@@ -1,17 +1,17 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Download, Mail, Phone } from 'lucide-react';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import CallToAction from '../components/page-bands/CallToAction';
-import EquipmentCard from '../components/equipment/EquipmentCard';
-import PageHeader from '../components/page-bands/PageHeader';
-import NotFound from './NotFound';
-import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
-import { equipmentBySlug, equipmentGroups } from '../constants/equipment/EquipmentConstants';
-import { specsBySlug } from '../constants/equipment/EquipmentSpecConstants';
-import { equipmentQuoteHref } from '../services/requests/RequestEmailService';
-import { fitDescription, useSeo } from '../hooks/seo/useSEO';
-import { breadcrumbSchema, equipmentSchema } from '../utils/seo/StructuredDataUtility';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import CallToAction from '../../components/page-bands/CallToAction';
+import EquipmentCard from '../../components/equipment/EquipmentCard';
+import PageHeader from '../../components/page-bands/PageHeader';
+import NotFound from '../errors/NotFoundView';
+import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
+import { equipmentBySlug, equipmentGroups } from '../../constants/equipment/EquipmentConstants';
+import { specsBySlug } from '../../constants/equipment/EquipmentSpecConstants';
+import { equipmentQuoteHref } from '../../services/requests/RequestEmailService';
+import { fitDescription, useSeo } from '../../hooks/seo/useSEO';
+import { breadcrumbSchema, equipmentSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 const groupBySlug = Object.fromEntries(equipmentGroups.map((group) => [group.slug, group]));
 

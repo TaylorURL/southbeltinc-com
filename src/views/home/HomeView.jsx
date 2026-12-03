@@ -1,22 +1,22 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import BrandRow from '../components/brands/BrandRow';
-import CallToAction from '../components/page-bands/CallToAction';
-import EquipmentCard from '../components/equipment/EquipmentCard';
-import FaqList from '../components/faqs/FAQList';
-import LocationCards from '../components/locations/LocationCards';
-import PartTile from '../components/parts/PartTile';
-import SectionHeading from '../components/page-bands/SectionHeading';
-import Photo from '../components/photos/Photo';
-import { featuredBrands } from '../constants/brands/BrandConstants';
-import { company } from '../constants/company/CompanyConstants';
-import { equipmentBySlug } from '../constants/equipment/EquipmentConstants';
-import { faqs } from '../constants/faqs/FAQConstants';
-import { featuredCategories } from '../constants/parts/PartCategoryConstants';
-import { featuredServices } from '../constants/services/ServiceConstants';
-import { useSeo } from '../hooks/seo/useSEO';
-import { faqSchema, localBusinessSchema } from '../utils/seo/StructuredDataUtility';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+import BrandRow from '../../components/brands/BrandRow';
+import CallToAction from '../../components/page-bands/CallToAction';
+import EquipmentCard from '../../components/equipment/EquipmentCard';
+import FaqList from '../../components/faqs/FAQList';
+import LocationCards from '../../components/locations/LocationCards';
+import PartTile from '../../components/parts/PartTile';
+import SectionHeading from '../../components/page-bands/SectionHeading';
+import Photo from '../../components/photos/Photo';
+import { featuredBrands } from '../../constants/brands/BrandConstants';
+import { company } from '../../constants/company/CompanyConstants';
+import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
+import { faqs } from '../../constants/faqs/FAQConstants';
+import { featuredCategories } from '../../constants/parts/PartCategoryConstants';
+import { featuredServices } from '../../constants/services/ServiceConstants';
+import { useSeo } from '../../hooks/seo/useSEO';
+import { faqSchema, localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Concrete Batch Plants, Parts and Repair in Texas',

@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, PackageSearch, Trash2, Undo2 } from 'lucide-react';
-import ContactFields from '../components/forms/ContactFields';
-import FormErrorSummary from '../components/forms/FormErrorSummary';
-import FormField from '../components/forms/FormField';
-import SentRequest from '../components/forms/SentRequest';
-import PageHeader from '../components/page-bands/PageHeader';
-import { company } from '../constants/company/CompanyConstants';
-import { focusField, useContactForm } from '../hooks/forms/useContactForm';
-import { useQuote } from '../context/quotes/QuoteContext';
-import { buildQuoteRequest, useSentRequest } from '../services/requests/RequestEmailService';
-import { useSeo } from '../hooks/seo/useSEO';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+import ContactFields from '../../components/forms/ContactFields';
+import FormErrorSummary from '../../components/forms/FormErrorSummary';
+import FormField from '../../components/forms/FormField';
+import SentRequest from '../../components/forms/SentRequest';
+import PageHeader from '../../components/page-bands/PageHeader';
+import { company } from '../../constants/company/CompanyConstants';
+import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
+import { useQuote } from '../../context/quotes/QuoteContext';
+import { buildQuoteRequest, useSentRequest } from '../../services/requests/RequestEmailService';
+import { useSeo } from '../../hooks/seo/useSEO';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Your Parts Quote List',

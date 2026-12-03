@@ -6,7 +6,7 @@ import RouteFallback from './components/routes/RouteFallback';
 import RoutePreloader from './components/routes/RoutePreloader';
 import ScrollToTop from './components/routes/ScrollToTop';
 import { QuoteProvider } from './context/quotes/QuoteProvider';
-import Home from './pages/Home';
+import Home from './views/home/HomeView';
 import { lazyRoute } from './utils/loading/LazyRouteUtility';
 
 /**
@@ -27,19 +27,19 @@ import { lazyRoute } from './utils/loading/LazyRouteUtility';
  * replaced, reloads onto the current document, and lands on the page rather
  * than on an error screen - and lets the chunk be fetched ahead of the click.
  */
-const Equipment = lazyRoute(() => import('./pages/Equipment'));
-const EquipmentDetail = lazyRoute(() => import('./pages/EquipmentDetail'));
-const UsedEquipment = lazyRoute(() => import('./pages/UsedEquipment'));
-const Rentals = lazyRoute(() => import('./pages/Rentals'));
-const Services = lazyRoute(() => import('./pages/Services'));
-const Parts = lazyRoute(() => import('./pages/Parts'));
-const PartDetail = lazyRoute(() => import('./pages/PartDetail'));
-const QuoteRequest = lazyRoute(() => import('./pages/QuoteRequest'));
-const About = lazyRoute(() => import('./pages/About'));
-const Contact = lazyRoute(() => import('./pages/Contact'));
-const Privacy = lazyRoute(() => import('./pages/Privacy'));
-const Terms = lazyRoute(() => import('./pages/Terms'));
-const NotFound = lazyRoute(() => import('./pages/NotFound'));
+const Equipment = lazyRoute(() => import('./views/equipment/EquipmentView'));
+const EquipmentDetail = lazyRoute(() => import('./views/equipment/EquipmentDetailView'));
+const UsedEquipment = lazyRoute(() => import('./views/equipment/UsedEquipmentView'));
+const Rentals = lazyRoute(() => import('./views/rentals/RentalsView'));
+const Services = lazyRoute(() => import('./views/services/ServicesView'));
+const Parts = lazyRoute(() => import('./views/parts/PartsView'));
+const PartDetail = lazyRoute(() => import('./views/parts/PartDetailView'));
+const QuoteRequest = lazyRoute(() => import('./views/quotes/QuoteRequestView'));
+const About = lazyRoute(() => import('./views/company/AboutView'));
+const Contact = lazyRoute(() => import('./views/company/ContactView'));
+const Privacy = lazyRoute(() => import('./views/legal/PrivacyView'));
+const Terms = lazyRoute(() => import('./views/legal/TermsView'));
+const NotFound = lazyRoute(() => import('./views/errors/NotFoundView'));
 
 /**
  * Which chunk a path will need, in the order the router ranks them: the used

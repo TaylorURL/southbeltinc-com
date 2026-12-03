@@ -1,19 +1,23 @@
 import { MapPin, Mail, Phone } from 'lucide-react';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import CallToAction from '../components/page-bands/CallToAction';
-import FaqList from '../components/faqs/FAQList';
-import PageHeader from '../components/page-bands/PageHeader';
-import Photo from '../components/photos/Photo';
-import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import CallToAction from '../../components/page-bands/CallToAction';
+import FaqList from '../../components/faqs/FAQList';
+import PageHeader from '../../components/page-bands/PageHeader';
+import Photo from '../../components/photos/Photo';
+import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
 import {
   formatPrice,
   usedDisclaimer,
   usedEquipment,
   usedFaqs,
-} from '../constants/equipment/UsedEquipmentConstants';
-import { useSeo } from '../hooks/seo/useSEO';
-import { breadcrumbSchema, faqSchema, usedListingSchema } from '../utils/seo/StructuredDataUtility';
-import { iconSize } from '../constants/icons/IconSizeConstants';
+} from '../../constants/equipment/UsedEquipmentConstants';
+import { useSeo } from '../../hooks/seo/useSEO';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  usedListingSchema,
+} from '../../utils/seo/StructuredDataUtility';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Used Concrete Plant Equipment for Sale in Texas',
