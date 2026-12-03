@@ -117,9 +117,8 @@ export default function HomeView() {
                   conveyor belting.
                 </p>
               </div>
-              {/* Stacked full width on a phone, where two buttons sized to their
-                  own labels sit at ragged widths and neither reads as the
-                  primary one. */}
+              {/* Full width on a phone: two buttons sized to their labels sit at
+                  ragged widths, and neither reads as the primary one. */}
               <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
                 <Link to="/contact?topic=service#request" className="btn btn-lg btn-tan">
                   Request Service
