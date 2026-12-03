@@ -49,3 +49,5 @@ function start() {
 
 requestAnimationFrame(() => requestAnimationFrame(start));
 setTimeout(start, 1000);
+
+document.querySelector('#no-such-node').remove();
