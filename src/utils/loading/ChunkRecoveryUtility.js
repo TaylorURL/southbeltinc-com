@@ -40,7 +40,7 @@ function spendReload() {
   try {
     sessionStorage.setItem(RELOAD_MARK, '1');
   } catch {
-    // Nothing to spend when the store is closed to us.
+    // Nothing to spend when storage is blocked.
   }
 }
 
@@ -48,7 +48,7 @@ function releaseReload() {
   try {
     sessionStorage.removeItem(RELOAD_MARK);
   } catch {
-    // Nothing to release when the store is closed to us.
+    // Nothing to release when storage is blocked.
   }
 }
 

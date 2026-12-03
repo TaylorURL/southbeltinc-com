@@ -3,7 +3,7 @@
  * called, which group it is filed under, the one line that describes it, its
  * photo, and its brochure.
  *
- * The specifications are a separate module, equipment-specs.js, because they
+ * The specifications are a separate module, EquipmentSpecConstants.js, because they
  * are read in different places at different times. The header's equipment
  * panel and the home page name the machines on every visit, so this list is in
  * the bundle the first screen loads; the spec tables are only ever read by

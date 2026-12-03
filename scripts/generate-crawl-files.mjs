@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
  * business JSON-LD block, the robots meta tag and the Equipment panel's
  * destination list inside index.html. A machine or a part added to the catalog
  * is in the sitemap and llms.txt on the next build, and a phone number changed in
- * company.js reaches the static structured data without a second edit. Any of
+ * CompanyConstants.js reaches the static structured data without a second edit. Any of
  * these maintained by hand goes stale the first time someone forgets, and a
  * stale one is worse than none, because it points crawlers at claims the site
  * no longer makes.

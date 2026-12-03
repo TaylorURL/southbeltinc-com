@@ -11,7 +11,7 @@
  *
  * Parts are quoted, not priced. `askFor` is the list of details a quote needs.
  * The part page prints it and the quote request repeats it per line item, which
- * turns "I need a motor" into something the counter can price without a phone
+ * turns a vague ask for "a motor" into something the counter can price without a phone
  * call.
  *
  * `slug` is a permanent URL. Retire a part by removing it and letting the page

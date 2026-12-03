@@ -104,7 +104,7 @@ export function useSeo(metadata, jsonLd) {
     // Written on every route, so one that follows the noindex 404 gets its
     // indexable state back instead of inheriting the block. While the site is
     // served from a domain that is not the company's own, every route says
-    // noindex, whatever it declares: see `indexable` in company.js.
+    // noindex, whatever it declares: see `indexable` in CompanyConstants.js.
     setMeta('name', 'robots', indexable ? robots || 'index, follow' : 'noindex, nofollow');
     setLink('canonical', canonicalUrl);
 

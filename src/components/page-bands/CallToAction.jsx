@@ -1,11 +1,6 @@
 import { Link } from 'react-router-dom';
 import { mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
 
-/**
- * The closing band, in the brochure tan, repeated at the foot of the content
- * pages. One heavy italic line, one sentence, and two actions: the request,
- * and the number for whoever would rather call.
- */
 export default function CallToAction({
   title = 'Plant down or planning a new one?',
   body = 'Call the yard nearest you, or send the details and our sales team will get back to you.',
