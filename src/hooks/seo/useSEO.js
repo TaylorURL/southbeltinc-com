@@ -1,31 +1,8 @@
 import { useEffect } from 'react';
 import { company, indexable } from '../../constants/company/CompanyConstants';
 
-/**
- * The site renders on the client, so every tag a crawler or a link preview reads
- * has to be written into the document as each route mounts. `useSeo` owns that
- * for all six of them: title, description, canonical, robots, Open Graph, and
- * structured data. A page that sets three of the six is the failure that is
- * hard to notice.
- *
- * Each route declares its head in a module-level `export const metadata` and
- * hands that object here, so the same declaration is readable by tooling that
- * scans the source without executing the component. A route whose head depends
- * on data, such as a part page, exports a function of that data instead and
- * calls it at render time.
- *
- * Meta and link tags are reused rather than replaced: each mount overwrites the
- * one already in the head, so a value a route declares always wins over the
- * previous route's. A value it leaves unset keeps whatever was there, which is
- * why `robots` is written unconditionally. JSON-LD cannot work that way, because
- * a page carries any number of blocks, so each mount appends its own and the
- * cleanup removes every script carrying `data-seo` on the way out.
- *
- * A route's title is used exactly as it is declared, with no brand appended. A
- * result line is cut at around sixty characters, and a thirty-two character
- * company name added to every page spends half of that on the one word the
- * reader already knows from the domain.
- */
+// Writes every head tag as each route mounts: title, description, canonical, robots, Open Graph and JSON-LD.
+// Meta tags are reused; JSON-LD scripts carry `data-seo` and are removed on unmount. Titles get no brand suffix.
 
 const SEO_MARK = 'data-seo';
 
@@ -61,13 +38,7 @@ function setJsonLd(data) {
 }
 
 /**
- * Fits a description to the width of a result snippet.
- *
- * A snippet is cut at about 160 characters and reads as unfinished under 120,
- * and the catalog lines these are built from vary by forty characters between
- * the shortest and the longest. So the ending is chosen rather than fixed: the
- * longest one that still lands inside the cut wins, and the lead stands alone
- * when none of them do.
+ * Picks the longest tail that keeps the description inside the ~160-character snippet cut.
  *
  * @param {string} lead The sentence that has to be there.
  * @param {...string} tails Candidate endings, any of which may be dropped.
@@ -101,10 +72,8 @@ export function useSeo(metadata, jsonLd) {
 
     document.title = fullTitle;
     setMeta('name', 'description', description);
-    // Written on every route, so one that follows the noindex 404 gets its
-    // indexable state back instead of inheriting the block. While the site is
-    // served from a domain that is not the company's own, every route says
-    // noindex, whatever it declares: see `indexable` in CompanyConstants.js.
+    // Written on every route, so a route after the noindex 404 is indexable again.
+    // While `indexable` in CompanyConstants.js is off, every route says noindex.
     setMeta('name', 'robots', indexable ? robots || 'index, follow' : 'noindex, nofollow');
     setLink('canonical', canonicalUrl);
 

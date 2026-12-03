@@ -1,13 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { QuoteContext } from './QuoteContext';
 
-/**
- * Holds the quote list and mirrors it to localStorage, so a visitor who collects
- * three parts, closes the tab, and comes back tomorrow still has them. Storage
- * is wrapped because it throws outright in a browser with cookies and site data
- * blocked, and a private-window visitor losing their list is a better outcome
- * than the site refusing to render.
- */
+// Mirrors the list to localStorage. Storage is wrapped because it throws when site data is blocked.
 
 const STORAGE_KEY = 'southbelt.quote.v1';
 

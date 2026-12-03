@@ -1,13 +1,7 @@
 import { useCallback, useState } from 'react';
 
-/**
- * The four identity fields are asked for on the contact, quote and rental
- * forms, so who is asking, what counts as an answer, and what a reader is told
- * when it is not one all live here rather than in each page.
- *
- * Messages name the cause and the fix, because "Invalid input" tells a reader
- * that something is wrong and nothing about what to do next.
- */
+// Shared validation for the contact, quote and rental forms.
+// Messages name the cause and the fix, not just "Invalid input".
 
 const emptyContact = { name: '', company: '', email: '', phone: '' };
 
@@ -31,11 +25,7 @@ function validateContact(contact) {
   return errors;
 }
 
-/**
- * Holds the contact block for a page, validates a field once the reader has
- * finished with it rather than on every keystroke, and hands back the first
- * field that needs attention after a failed submit.
- */
+// Checks a field on blur, not on every keystroke, and returns the first failing field after a submit.
 export function useContactForm(extraValidate) {
   const [contact, setContact] = useState(emptyContact);
   const [errors, setErrors] = useState({});
