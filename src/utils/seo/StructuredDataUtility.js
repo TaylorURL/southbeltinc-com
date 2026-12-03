@@ -2,13 +2,8 @@
 // crawl-file generator imports it, as well as through the bundler.
 import { company, mainPhone } from '../../constants/company/CompanyConstants.js';
 
-/**
- * Structured data is how a company with three yards shows up as one business
- * with three places rather than as three unrelated pages: the panel carrying
- * each yard's number and address, tied to one name. Google drops a block that
- * references a field it cannot verify, so an optional field whose source in
- * `company` is blank is omitted here rather than emitted empty.
- */
+// Google drops a block that references a field it cannot verify, so a blank field in
+// `company` is left out, not emitted empty.
 
 const orgId = `${company.url}/#organization`;
 const yardId = (location) => `${company.url}/#yard-${location.slug}`;
@@ -39,11 +34,8 @@ function yardSchema(location) {
   return schema;
 }
 
-/**
- * The company as an Organization, with each yard as a department. Exported
- * under the name the pages and the generator already import, because it is the
- * business identity block whatever type it carries.
- */
+// Each yard is a department. Named for what the pages and the generator import,
+// whatever schema type it carries.
 export function localBusinessSchema() {
   const schema = {
     '@context': 'https://schema.org',
@@ -105,11 +97,8 @@ export function serviceSchema(service) {
   };
 }
 
-/**
- * A machine. It is quoted, not priced, so the offer carries a seller and a URL
- * with no price attached. Claiming a price the site does not publish is what
- * gets a product listing rejected.
- */
+// Quoted, not priced: the offer has no price, because claiming one the site does not
+// publish gets the listing rejected.
 export function equipmentSchema(item) {
   const schema = {
     '@context': 'https://schema.org',

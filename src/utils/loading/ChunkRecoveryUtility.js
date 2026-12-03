@@ -1,33 +1,13 @@
-/**
- * Keeps a browser holding a build the host no longer serves off the error
- * screen.
- *
- * Every route in App.jsx is a dynamic import of a chunk whose filename carries
- * a content hash, and a deploy replaces those files with new names. A tab left
- * open across a deploy asks for a filename the host no longer has: the import
- * rejects, React.lazy turns the rejection into a render error, and the whole
- * page becomes an error screen for a visitor whose only problem is an old
- * document.
- *
- * The document is what pins a build, so a reload settles it. One reload per tab
- * is allowed, which is enough for a chunk that moved and not enough for a chunk
- * that is genuinely missing to become a loop. A load that succeeds afterwards
- * releases the allowance, so the next deploy gets its own.
- *
- * The refresh is announced on the way out, because the reporter in index.html
- * sees the same missing chunk before this does. The browser fails the preload
- * link first and that failure is a resource error with nothing attached to say
- * the page is about to fix itself; the announcement is what says so.
- */
+// Reloads once per tab when a route chunk is gone after a deploy, instead of showing an error screen.
+// It announces the refresh so the reporter in index.html drops the matching preload failure.
 
 const RELOAD_MARK = 'southbelt.build-refresh.v1';
 
 /* Named in index.html, where the reporter listens for it. */
 const REFRESH_EVENT = 'southbelt:build-refresh';
 
-/* A store that cannot be read cannot gate anything, and an ungated reload over
-   a chunk that will never arrive never stops, so an unreadable store counts as
-   an allowance already spent. */
+// An unreadable store counts as an allowance already spent, or a missing chunk would
+// reload forever.
 function reloadSpent() {
   try {
     return sessionStorage.getItem(RELOAD_MARK) === '1';
