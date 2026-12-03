@@ -1,10 +1,4 @@
-/**
- * The palette lives in src/styles/index.css as custom properties, in three layers:
- * primitive ramps, semantic aliases, and the component classes that consume
- * them. This file is the Tailwind view of that same source rather than a second
- * copy of it, so every utility below resolves to a token defined there.
- * Nothing here holds a colour value of its own.
- */
+// Every utility resolves to a custom property in src/styles/index.css; no colour values live here.
 const token = (name) => `var(--${name})`;
 
 /** A ramp as Tailwind keys, each resolving to the custom property of that step. */
@@ -25,10 +19,8 @@ export default {
     hoverOnlyWhenSupported: true,
   },
   theme: {
-    // Declared outside `extend`, which drops Tailwind's numeric scale: z-40 no
-    // longer compiles, so a layer is chosen by name against the others rather
-    // than by a number picked at the point of use. `behind` is the one step
-    // below its own stacking context, for a scrim a positioned parent owns.
+    // Outside `extend`, which drops the numeric scale so a layer is picked by name. `behind`
+    // is for a scrim inside its parent's stacking context.
     zIndex: {
       auto: 'auto',
       behind: token('layer-behind'),
@@ -103,9 +95,7 @@ export default {
         'brand-plate': token('brand-plate'),
         overlay: token('overlay'),
       },
-      // The re-metricked local face sits directly behind each web font, so the
-      // text is set in something the same size from the first paint and the
-      // swap moves nothing.
+      // Each re-metricked local face sits behind its web font, so the swap moves nothing.
       fontFamily: {
         sans: [
           'Inter',
@@ -118,10 +108,8 @@ export default {
         ],
         display: ['Archivo', 'Archivo Fallback', 'Inter', 'system-ui', 'sans-serif'],
       },
-      // The micro step is where the group labels inside the nav panels and the
-      // spec-figure captions sit. Named here rather than written as an
-      // arbitrary value at each call site, so it is a step on the scale rather
-      // than several numbers that happen to agree.
+      // The micro step, for nav-panel group labels and spec captions, so it is one step on
+      // the scale rather than repeated arbitrary values.
       fontSize: {
         micro: ['0.625rem', { lineHeight: '1rem' }],
       },
@@ -154,9 +142,8 @@ export default {
         base: token('duration-base'),
       },
       transitionTimingFunction: {
-        // The stock CSS easings are too weak to read as intentional at 150-200ms.
-        // This curve decelerates hard, so a state change lands as an answer to
-        // the press rather than as a slide.
+        // Stock easings read too weak at 150-200ms. This curve decelerates hard, so a change
+        // reads as an answer to the press.
         'quart-out': token('ease-quart-out'),
       },
       backgroundSize: {
