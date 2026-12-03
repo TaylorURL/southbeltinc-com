@@ -188,6 +188,3 @@ export const mapHref = (location) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${company.name}, ${addressOf(location)}`
   )}`;
-
-/** The year the company has been at it since, as a phrase. */
-export const sinceLine = `Since ${company.foundedYear}`;
