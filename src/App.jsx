@@ -5,7 +5,7 @@ import Layout from './components/layout/Layout';
 import RouteFallback from './components/routes/RouteFallback';
 import RoutePreloader from './components/routes/RoutePreloader';
 import ScrollToTop from './components/routes/ScrollToTop';
-import { QuoteProvider } from './context/quotes/QuoteProvider';
+import { QuoteProvider } from './context/quotes/QuoteContext';
 import HomeView from './views/home/HomeView';
 import { lazyRoute } from './utils/loading/LazyRouteUtility';
 

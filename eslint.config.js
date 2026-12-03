@@ -20,9 +20,12 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
-      // Route files export head metadata beside the component; the named exception keeps
-      // fast refresh checking everything else.
-      'react-refresh/only-export-components': ['error', { allowExportNames: ['metadata'] }],
+      // Route files export head metadata beside the component, and QuoteContext.jsx keeps the
+      // context and its hook beside the provider; fast refresh still checks everything else.
+      'react-refresh/only-export-components': [
+        'error',
+        { allowExportNames: ['metadata', 'QuoteContext', 'useQuote'] },
+      ],
     },
   },
   {
