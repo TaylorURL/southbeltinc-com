@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import Photo from '../media/Photo';
+import Photo from '../photos/Photo';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**

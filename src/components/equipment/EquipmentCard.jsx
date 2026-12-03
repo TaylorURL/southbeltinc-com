@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Photo from '../media/Photo';
+import Photo from '../photos/Photo';
 import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
 /**

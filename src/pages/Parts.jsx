@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Download, PackageSearch, Search } from 'lucide-react';
-import BrandRow from '../components/sections/BrandRow';
-import CallToAction from '../components/sections/CallToAction';
-import FaqList from '../components/sections/FaqList';
-import PageHeader from '../components/sections/PageHeader';
-import PartCard from '../components/sections/PartCard';
+import BrandRow from '../components/brands/BrandRow';
+import CallToAction from '../components/page-bands/CallToAction';
+import FaqList from '../components/faqs/FAQList';
+import PageHeader from '../components/page-bands/PageHeader';
+import PartCard from '../components/parts/PartCard';
 import { brands } from '../constants/brands/BrandConstants';
 import { company } from '../constants/company/CompanyConstants';
 import { partsFaqs } from '../constants/faqs/FAQConstants';

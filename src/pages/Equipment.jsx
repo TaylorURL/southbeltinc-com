@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import EquipmentCard from '../components/sections/EquipmentCard';
-import PageHeader from '../components/sections/PageHeader';
-import SectionHeading from '../components/sections/SectionHeading';
-import Photo from '../components/media/Photo';
+import CallToAction from '../components/page-bands/CallToAction';
+import EquipmentCard from '../components/equipment/EquipmentCard';
+import PageHeader from '../components/page-bands/PageHeader';
+import SectionHeading from '../components/page-bands/SectionHeading';
+import Photo from '../components/photos/Photo';
 import { equipment, equipmentGroups, equipmentIn } from '../constants/equipment/EquipmentConstants';
 import { useSeo } from '../hooks/seo/useSEO';
 import { breadcrumbSchema, equipmentSchema } from '../utils/seo/StructuredDataUtility';

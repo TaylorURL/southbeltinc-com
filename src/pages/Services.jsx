@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Download } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import PageHeader from '../components/sections/PageHeader';
-import Photo from '../components/media/Photo';
+import CallToAction from '../components/page-bands/CallToAction';
+import PageHeader from '../components/page-bands/PageHeader';
+import Photo from '../components/photos/Photo';
 import { services } from '../constants/services/ServiceConstants';
 import { useSeo } from '../hooks/seo/useSEO';
 import { serviceSchema } from '../utils/seo/StructuredDataUtility';

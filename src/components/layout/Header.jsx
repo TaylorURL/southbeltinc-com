@@ -27,7 +27,7 @@ import { equipmentGroups, equipmentIn } from '../../constants/equipment/Equipmen
 import { useQuote } from '../../context/quotes/QuoteContext';
 import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 import Logo from './Logo';
-import Photo from '../media/Photo';
+import Photo from '../photos/Photo';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 const flat = [

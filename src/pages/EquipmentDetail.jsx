@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Download, Mail, Phone } from 'lucide-react';
-import Breadcrumbs from '../components/sections/Breadcrumbs';
-import CallToAction from '../components/sections/CallToAction';
-import EquipmentCard from '../components/sections/EquipmentCard';
-import PageHeader from '../components/sections/PageHeader';
+import Breadcrumbs from '../components/navigation/Breadcrumbs';
+import CallToAction from '../components/page-bands/CallToAction';
+import EquipmentCard from '../components/equipment/EquipmentCard';
+import PageHeader from '../components/page-bands/PageHeader';
 import NotFound from './NotFound';
 import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
 import { equipmentBySlug, equipmentGroups } from '../constants/equipment/EquipmentConstants';

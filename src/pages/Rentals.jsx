@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Mail } from 'lucide-react';
-import CallToAction from '../components/sections/CallToAction';
-import FaqList from '../components/sections/FaqList';
-import PageHeader from '../components/sections/PageHeader';
-import SectionHeading from '../components/sections/SectionHeading';
-import Photo from '../components/media/Photo';
+import CallToAction from '../components/page-bands/CallToAction';
+import FaqList from '../components/faqs/FAQList';
+import PageHeader from '../components/page-bands/PageHeader';
+import SectionHeading from '../components/page-bands/SectionHeading';
+import Photo from '../components/photos/Photo';
 import ContactFields from '../components/forms/ContactFields';
 import FormErrorSummary from '../components/forms/FormErrorSummary';
 import FormField from '../components/forms/FormField';

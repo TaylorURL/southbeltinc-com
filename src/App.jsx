@@ -1,11 +1,11 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import ClickSpark from './components/app/ClickSpark';
+import ClickSpark from './components/effects/ClickSpark';
 import Layout from './components/layout/Layout';
-import RouteFallback from './components/app/RouteFallback';
-import RoutePreloader from './components/app/RoutePreloader';
-import ScrollToTop from './components/app/ScrollToTop';
-import { QuoteProvider } from './components/app/QuoteProvider';
+import RouteFallback from './components/routes/RouteFallback';
+import RoutePreloader from './components/routes/RoutePreloader';
+import ScrollToTop from './components/routes/ScrollToTop';
+import { QuoteProvider } from './context/quotes/QuoteProvider';
 import Home from './pages/Home';
 import { lazyRoute } from './utils/loading/LazyRouteUtility';
 

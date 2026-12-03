@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from 'lucide-react';
-import Breadcrumbs from '../components/sections/Breadcrumbs';
-import CallToAction from '../components/sections/CallToAction';
+import Breadcrumbs from '../components/navigation/Breadcrumbs';
+import CallToAction from '../components/page-bands/CallToAction';
 import FormField from '../components/forms/FormField';
-import PartCard from '../components/sections/PartCard';
+import PartCard from '../components/parts/PartCard';
 import NotFound from './NotFound';
 import { company } from '../constants/company/CompanyConstants';
 import { categoryBySlug } from '../constants/parts/PartCategoryConstants';

@@ -1,5 +1,5 @@
 import { MapPin, Phone } from 'lucide-react';
-import Photo from '../media/Photo';
+import Photo from '../photos/Photo';
 import { addressOf, company, mapHref, telHref } from '../../constants/company/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 

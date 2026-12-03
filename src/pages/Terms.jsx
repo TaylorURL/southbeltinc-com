@@ -1,4 +1,4 @@
-import PageHeader from '../components/sections/PageHeader';
+import PageHeader from '../components/page-bands/PageHeader';
 import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
 import { usedDisclaimer } from '../constants/equipment/UsedEquipmentConstants';
 import { useSeo } from '../hooks/seo/useSEO';
