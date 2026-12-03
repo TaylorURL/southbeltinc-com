@@ -24,7 +24,7 @@ export default defineConfig([
       // context and its hook beside the provider; fast refresh still checks everything else.
       'react-refresh/only-export-components': [
         'error',
-        { allowExportNames: ['metadata', 'QuoteContext', 'useQuote'] },
+        { allowExportNames: ['metadata', 'QuoteContext'] },
       ],
     },
   },

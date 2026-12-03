@@ -14,8 +14,8 @@ import {
   deskFor,
   requestTopics,
   topicByValue,
-  useSentRequest,
 } from '../../services/requests/RequestEmailService';
+import { useSentRequest } from '../../hooks/requests/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';

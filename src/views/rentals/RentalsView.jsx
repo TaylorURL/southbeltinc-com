@@ -19,7 +19,8 @@ import {
   rentalTimeFrames,
 } from '../../constants/rentals/RentalConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
-import { buildRentalRequest, useSentRequest } from '../../services/requests/RequestEmailService';
+import { buildRentalRequest } from '../../services/requests/RequestEmailService';
+import { useSentRequest } from '../../hooks/requests/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { faqSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
