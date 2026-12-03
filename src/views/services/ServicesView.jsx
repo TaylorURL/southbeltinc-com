@@ -4,7 +4,7 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import PageHeader from '../../components/page-bands/PageHeader';
 import Photo from '../../components/photos/Photo';
 import { services } from '../../constants/services/ServiceConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import { serviceSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -20,8 +20,8 @@ export const metadata = {
     enough that two columns do not wrap. */
 const splits = (items) => items.length >= 4 && items.every((item) => item.length <= 32);
 
-export default function Services() {
-  useSeo(metadata, services.map(serviceSchema));
+export default function ServicesView() {
+  useSEO(metadata, services.map(serviceSchema));
 
   return (
     <>

@@ -2,7 +2,7 @@
 // map or widget here in the same change.
 import PageHeader from '../../components/page-bands/PageHeader';
 import { company } from '../../constants/company/CompanyConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 
 export const metadata = {
   title: 'Privacy: How This Site Handles Your Information',
@@ -36,8 +36,8 @@ const FLOWS = [
   },
 ];
 
-export default function Privacy() {
-  useSeo(metadata);
+export default function PrivacyView() {
+  useSEO(metadata);
 
   return (
     <>

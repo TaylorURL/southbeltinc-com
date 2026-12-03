@@ -10,7 +10,7 @@ import {
   equipmentGroups,
   equipmentIn,
 } from '../../constants/equipment/EquipmentConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, equipmentSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -37,8 +37,8 @@ const gridFor = (count) => {
   return 'sm:grid-cols-2';
 };
 
-export default function Equipment() {
-  useSeo(metadata, jsonLd);
+export default function EquipmentView() {
+  useSEO(metadata, jsonLd);
 
   return (
     <>

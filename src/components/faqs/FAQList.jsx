@@ -4,7 +4,7 @@ import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 // Native <details>, so it works before the bundle runs and find-in-page reaches closed answers.
 // The shared `name` keeps one open where the browser supports it; the toggle handler does it elsewhere.
-export default function FaqList({ faqs }) {
+export default function FAQList({ faqs }) {
   const name = useId();
   const listRef = useRef(null);
 

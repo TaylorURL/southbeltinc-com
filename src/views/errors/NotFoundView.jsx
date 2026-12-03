@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 
 // Served with a 200 like every path of the app, so noindex keeps it out of search.
 // No canonical, because it answers at every address that has no page.
@@ -12,8 +12,8 @@ export const metadata = {
   openGraph: { type: 'website' },
 };
 
-export default function NotFound() {
-  useSeo(metadata);
+export default function NotFoundView() {
+  useSEO(metadata);
 
   return (
     <div className="container-page flex min-h-[60dvh] flex-col items-center justify-center gap-8 py-20 text-center">

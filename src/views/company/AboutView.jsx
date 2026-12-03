@@ -7,7 +7,7 @@ import PageHeader from '../../components/page-bands/PageHeader';
 import SectionHeading from '../../components/page-bands/SectionHeading';
 import Photo from '../../components/photos/Photo';
 import { company } from '../../constants/company/CompanyConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -29,8 +29,8 @@ function Stars({ count }) {
   );
 }
 
-export default function About() {
-  useSeo(metadata, localBusinessSchema());
+export default function AboutView() {
+  useSEO(metadata, localBusinessSchema());
 
   return (
     <>

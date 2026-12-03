@@ -6,39 +6,39 @@ import RouteFallback from './components/routes/RouteFallback';
 import RoutePreloader from './components/routes/RoutePreloader';
 import ScrollToTop from './components/routes/ScrollToTop';
 import { QuoteProvider } from './context/quotes/QuoteProvider';
-import Home from './views/home/HomeView';
+import HomeView from './views/home/HomeView';
 import { lazyRoute } from './utils/loading/LazyRouteUtility';
 
 // Every route but home is its own chunk. Home stays in the entry bundle so the first render is the finished page, with no placeholder shift.
 // lazyRoute reloads a tab holding an old build onto the current one, and lets a chunk be fetched before the click.
-const Equipment = lazyRoute(() => import('./views/equipment/EquipmentView'));
-const EquipmentDetail = lazyRoute(() => import('./views/equipment/EquipmentDetailView'));
-const UsedEquipment = lazyRoute(() => import('./views/equipment/UsedEquipmentView'));
-const Rentals = lazyRoute(() => import('./views/rentals/RentalsView'));
-const Services = lazyRoute(() => import('./views/services/ServicesView'));
-const Parts = lazyRoute(() => import('./views/parts/PartsView'));
-const PartDetail = lazyRoute(() => import('./views/parts/PartDetailView'));
-const QuoteRequest = lazyRoute(() => import('./views/quotes/QuoteRequestView'));
-const About = lazyRoute(() => import('./views/company/AboutView'));
-const Contact = lazyRoute(() => import('./views/company/ContactView'));
-const Privacy = lazyRoute(() => import('./views/legal/PrivacyView'));
-const Terms = lazyRoute(() => import('./views/legal/TermsView'));
-const NotFound = lazyRoute(() => import('./views/errors/NotFoundView'));
+const EquipmentView = lazyRoute(() => import('./views/equipment/EquipmentView'));
+const EquipmentDetailView = lazyRoute(() => import('./views/equipment/EquipmentDetailView'));
+const UsedEquipmentView = lazyRoute(() => import('./views/equipment/UsedEquipmentView'));
+const RentalsView = lazyRoute(() => import('./views/rentals/RentalsView'));
+const ServicesView = lazyRoute(() => import('./views/services/ServicesView'));
+const PartsView = lazyRoute(() => import('./views/parts/PartsView'));
+const PartDetailView = lazyRoute(() => import('./views/parts/PartDetailView'));
+const QuoteRequestView = lazyRoute(() => import('./views/quotes/QuoteRequestView'));
+const AboutView = lazyRoute(() => import('./views/company/AboutView'));
+const ContactView = lazyRoute(() => import('./views/company/ContactView'));
+const PrivacyView = lazyRoute(() => import('./views/legal/PrivacyView'));
+const TermsView = lazyRoute(() => import('./views/legal/TermsView'));
+const NotFoundView = lazyRoute(() => import('./views/errors/NotFoundView'));
 
 // In the order the router ranks them: the used list ahead of the machine pages that share its prefix.
 const chunks = [
-  [/^\/equipment\/?$/, Equipment],
-  [/^\/equipment\/used\/?$/, UsedEquipment],
-  [/^\/equipment\/[^/]+\/?$/, EquipmentDetail],
-  [/^\/rentals\/?$/, Rentals],
-  [/^\/services\/?$/, Services],
-  [/^\/parts\/?$/, Parts],
-  [/^\/parts\/[^/]+\/?$/, PartDetail],
-  [/^\/quote\/?$/, QuoteRequest],
-  [/^\/about\/?$/, About],
-  [/^\/contact\/?$/, Contact],
-  [/^\/privacy\/?$/, Privacy],
-  [/^\/terms\/?$/, Terms],
+  [/^\/equipment\/?$/, EquipmentView],
+  [/^\/equipment\/used\/?$/, UsedEquipmentView],
+  [/^\/equipment\/[^/]+\/?$/, EquipmentDetailView],
+  [/^\/rentals\/?$/, RentalsView],
+  [/^\/services\/?$/, ServicesView],
+  [/^\/parts\/?$/, PartsView],
+  [/^\/parts\/[^/]+\/?$/, PartDetailView],
+  [/^\/quote\/?$/, QuoteRequestView],
+  [/^\/about\/?$/, AboutView],
+  [/^\/contact\/?$/, ContactView],
+  [/^\/privacy\/?$/, PrivacyView],
+  [/^\/terms\/?$/, TermsView],
 ];
 
 const preloadPath = (pathname) => {
@@ -48,7 +48,7 @@ const preloadPath = (pathname) => {
 
 const preloadAll = () => {
   chunks.forEach(([, route]) => route.preload());
-  NotFound.preload();
+  NotFoundView.preload();
 };
 
 // The first commit draws over the shell already on screen, so it must not animate in.
@@ -79,22 +79,22 @@ export default function App() {
           {/* Keyed on the path so the page that replaces the placeholder fades in. */}
           <RouteEntrance key={pathname}>
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/equipment" element={<Equipment />} />
+              <Route path="/" element={<HomeView />} />
+              <Route path="/equipment" element={<EquipmentView />} />
               {/* Listed ahead of the slug route for readability; the router
                   ranks the static segment first either way. */}
-              <Route path="/equipment/used" element={<UsedEquipment />} />
-              <Route path="/equipment/:slug" element={<EquipmentDetail />} />
-              <Route path="/rentals" element={<Rentals />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/parts" element={<Parts />} />
-              <Route path="/parts/:slug" element={<PartDetail />} />
-              <Route path="/quote" element={<QuoteRequest />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="*" element={<NotFound />} />
+              <Route path="/equipment/used" element={<UsedEquipmentView />} />
+              <Route path="/equipment/:slug" element={<EquipmentDetailView />} />
+              <Route path="/rentals" element={<RentalsView />} />
+              <Route path="/services" element={<ServicesView />} />
+              <Route path="/parts" element={<PartsView />} />
+              <Route path="/parts/:slug" element={<PartDetailView />} />
+              <Route path="/quote" element={<QuoteRequestView />} />
+              <Route path="/about" element={<AboutView />} />
+              <Route path="/contact" element={<ContactView />} />
+              <Route path="/privacy" element={<PrivacyView />} />
+              <Route path="/terms" element={<TermsView />} />
+              <Route path="*" element={<NotFoundView />} />
             </Routes>
           </RouteEntrance>
         </Suspense>

@@ -16,7 +16,7 @@ import {
   topicByValue,
   useSentRequest,
 } from '../../services/requests/RequestEmailService';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -35,7 +35,7 @@ const desks = [
   { key: 'rentals', label: 'Rentals', note: 'Rental requests and applications' },
 ];
 
-export default function Contact() {
+export default function ContactView() {
   const [params] = useSearchParams();
   // Opens on the topic a link names, and is keyed on it so a second topic link
   // readdresses the form.
@@ -51,7 +51,7 @@ function ContactPage({ initialTopic }) {
   const [messageError, setMessageError] = useState('');
   const { sent, copied, send, copyRequest } = useSentRequest();
 
-  useSeo(metadata, localBusinessSchema());
+  useSEO(metadata, localBusinessSchema());
 
   const recipient = deskFor(topic);
   const hint =

@@ -1,7 +1,7 @@
 import PageHeader from '../../components/page-bands/PageHeader';
 import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
 import { usedDisclaimer } from '../../constants/equipment/UsedEquipmentConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 
 // Covers the website only; purchase orders, rentals and service contracts are separate agreements.
 export const metadata = {
@@ -53,8 +53,8 @@ const DESKS = [
   },
 ];
 
-export default function Terms() {
-  useSeo(metadata);
+export default function TermsView() {
+  useSEO(metadata);
 
   return (
     <>

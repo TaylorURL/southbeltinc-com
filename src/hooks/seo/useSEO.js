@@ -62,7 +62,7 @@ export function fitDescription(lead, ...tails) {
  * @param {object} [metadata.openGraph] Open Graph fields; `type` defaults to website.
  * @param {object|object[]} [jsonLd] Structured data for the page.
  */
-export function useSeo(metadata, jsonLd) {
+export function useSEO(metadata, jsonLd) {
   const { title, description, canonical, robots, openGraph } = metadata;
   const ogType = (openGraph && openGraph.type) || 'website';
 

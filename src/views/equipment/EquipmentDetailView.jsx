@@ -4,12 +4,12 @@ import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import CallToAction from '../../components/page-bands/CallToAction';
 import EquipmentCard from '../../components/equipment/EquipmentCard';
 import PageHeader from '../../components/page-bands/PageHeader';
-import NotFound from '../errors/NotFoundView';
+import NotFoundView from '../errors/NotFoundView';
 import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
 import { equipmentBySlug, equipmentGroups } from '../../constants/equipment/EquipmentConstants';
 import { specsBySlug } from '../../constants/equipment/EquipmentSpecConstants';
 import { equipmentQuoteHref } from '../../services/requests/RequestEmailService';
-import { fitDescription, useSeo } from '../../hooks/seo/useSEO';
+import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, equipmentSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -27,11 +27,11 @@ export const metadata = (item) => ({
   openGraph: { type: 'website' },
 });
 
-export default function EquipmentDetail() {
+export default function EquipmentDetailView() {
   const { slug } = useParams();
   const item = equipmentBySlug[slug];
   const specs = specsBySlug[slug];
-  if (!item || !specs) return <NotFound />;
+  if (!item || !specs) return <NotFoundView />;
   return <EquipmentPage key={item.slug} item={item} specs={specs} />;
 }
 
@@ -47,7 +47,7 @@ function EquipmentPage({ item, specs }) {
     { name: item.shortName, path: `/equipment/${item.slug}` },
   ];
 
-  useSeo(metadata(item), [equipmentSchema(item), breadcrumbSchema(trail)]);
+  useSEO(metadata(item), [equipmentSchema(item), breadcrumbSchema(trail)]);
 
   return (
     <>

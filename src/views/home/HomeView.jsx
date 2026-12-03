@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import BrandRow from '../../components/brands/BrandRow';
 import CallToAction from '../../components/page-bands/CallToAction';
 import EquipmentCard from '../../components/equipment/EquipmentCard';
-import FaqList from '../../components/faqs/FAQList';
+import FAQList from '../../components/faqs/FAQList';
 import LocationCards from '../../components/locations/LocationCards';
 import PartTile from '../../components/parts/PartTile';
 import SectionHeading from '../../components/page-bands/SectionHeading';
@@ -14,7 +14,7 @@ import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
 import { faqs } from '../../constants/faqs/FAQConstants';
 import { featuredCategories } from '../../constants/parts/PartCategoryConstants';
 import { featuredServices } from '../../constants/services/ServiceConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import { faqSchema, localBusinessSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -91,8 +91,8 @@ const serviceRows = [
   { to: '/rentals', name: 'Equipment Rentals', note: 'Blowers, tanks, an auger and a crane' },
 ];
 
-export default function Home() {
-  useSeo(metadata, [localBusinessSchema(), faqSchema(faqs)]);
+export default function HomeView() {
+  useSEO(metadata, [localBusinessSchema(), faqSchema(faqs)]);
 
   return (
     <>
@@ -312,7 +312,7 @@ export default function Home() {
               , or call the nearest yard.
             </p>
           </div>
-          <FaqList faqs={faqs} />
+          <FAQList faqs={faqs} />
         </div>
       </section>
 

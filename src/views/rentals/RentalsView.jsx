@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import CallToAction from '../../components/page-bands/CallToAction';
-import FaqList from '../../components/faqs/FAQList';
+import FAQList from '../../components/faqs/FAQList';
 import PageHeader from '../../components/page-bands/PageHeader';
 import SectionHeading from '../../components/page-bands/SectionHeading';
 import Photo from '../../components/photos/Photo';
@@ -20,7 +20,7 @@ import {
 } from '../../constants/rentals/RentalConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
 import { buildRentalRequest, useSentRequest } from '../../services/requests/RequestEmailService';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import { faqSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -34,7 +34,7 @@ export const metadata = {
 
 const jsonLd = faqSchema(rentalFaqs);
 
-export default function Rentals() {
+export default function RentalsView() {
   const { contact, errors, change, blur, validate } = useContactForm();
   const [equipment, setEquipment] = useState('');
   const [equipmentError, setEquipmentError] = useState('');
@@ -45,7 +45,7 @@ export default function Rentals() {
   const [notes, setNotes] = useState('');
   const { sent, copied, send, copyRequest } = useSentRequest();
 
-  useSeo(metadata, jsonLd);
+  useSEO(metadata, jsonLd);
 
   const checkEquipment = (value) => (value ? '' : 'Choose the equipment you want to rent.');
 
@@ -348,7 +348,7 @@ export default function Rentals() {
             <p className="eyebrow">Questions</p>
             <h2 className="text-3xl leading-tight">Renting from Southbelt</h2>
           </div>
-          <FaqList faqs={rentalFaqs} />
+          <FAQList faqs={rentalFaqs} />
         </div>
       </section>
 

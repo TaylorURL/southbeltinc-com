@@ -1,7 +1,7 @@
 import { MapPin, Mail, Phone } from 'lucide-react';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import CallToAction from '../../components/page-bands/CallToAction';
-import FaqList from '../../components/faqs/FAQList';
+import FAQList from '../../components/faqs/FAQList';
 import PageHeader from '../../components/page-bands/PageHeader';
 import Photo from '../../components/photos/Photo';
 import { company, mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
@@ -11,7 +11,7 @@ import {
   usedEquipment,
   usedFaqs,
 } from '../../constants/equipment/UsedEquipmentConstants';
-import { useSeo } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -48,8 +48,8 @@ const askHref = (listing) => {
   return `mailto:${company.email.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
-export default function UsedEquipment() {
-  useSeo(metadata, jsonLd);
+export default function UsedEquipmentView() {
+  useSEO(metadata, jsonLd);
 
   return (
     <>
@@ -134,7 +134,7 @@ export default function UsedEquipment() {
               the yard directly.
             </p>
           </div>
-          <FaqList faqs={usedFaqs} />
+          <FAQList faqs={usedFaqs} />
         </div>
       </section>
 

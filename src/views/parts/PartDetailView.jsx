@@ -5,14 +5,14 @@ import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import CallToAction from '../../components/page-bands/CallToAction';
 import FormField from '../../components/forms/FormField';
 import PartCard from '../../components/parts/PartCard';
-import NotFound from '../errors/NotFoundView';
+import NotFoundView from '../errors/NotFoundView';
 import { company } from '../../constants/company/CompanyConstants';
 import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
 import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
 import { serviceBySlug } from '../../constants/services/ServiceConstants';
 import { partBySlug, parts } from '../../constants/parts/PartConstants';
 import { useQuote } from '../../context/quotes/QuoteContext';
-import { fitDescription, useSeo } from '../../hooks/seo/useSEO';
+import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, partSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
@@ -28,11 +28,11 @@ export const metadata = (part) => ({
   openGraph: { type: 'website' },
 });
 
-export default function PartDetail() {
+export default function PartDetailView() {
   const { slug } = useParams();
   const part = partBySlug[slug];
 
-  if (!part) return <NotFound />;
+  if (!part) return <NotFoundView />;
   return <PartPage key={part.slug} part={part} />;
 }
 
@@ -66,7 +66,7 @@ function PartPage({ part }) {
     { name: part.name, path: `/parts/${part.slug}` },
   ];
 
-  useSeo(metadata(part), [partSchema(part), breadcrumbSchema(trail)]);
+  useSEO(metadata(part), [partSchema(part), breadcrumbSchema(trail)]);
 
   return (
     <>
