@@ -1,4 +1,4 @@
-import { company } from '../../content/company';
+import { company } from '../../constants/company/CompanyConstants';
 
 /**
  * The company's own logo: the black-outlined oval with the navy and sky diamond

@@ -13,8 +13,8 @@
  * row they came about.
  */
 import PageHeader from '../components/sections/PageHeader';
-import { company } from '../content/company';
-import { useSeo } from '../lib/seo';
+import { company } from '../constants/company/CompanyConstants';
+import { useSeo } from '../hooks/seo/useSEO';
 
 export const metadata = {
   title: 'Privacy: How This Site Handles Your Information',

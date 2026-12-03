@@ -1,5 +1,5 @@
 import Photo from '../media/Photo';
-import { keepModelsWhole } from '../../lib/keep-models-whole';
+import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
 /**
  * The navy band at the top of every page below the home page. It is the home

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Photo from '../media/Photo';
-import { iconSize } from '../../lib/icon-size';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * A parts category as the counter shows it: the product shot on a white plate,

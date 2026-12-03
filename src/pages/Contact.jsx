@@ -7,18 +7,18 @@ import FormField from '../components/forms/FormField';
 import SentRequest from '../components/forms/SentRequest';
 import LocationCards from '../components/sections/LocationCards';
 import PageHeader from '../components/sections/PageHeader';
-import { company } from '../content/company';
-import { focusField, useContactForm } from '../lib/contact-form';
+import { company } from '../constants/company/CompanyConstants';
+import { focusField, useContactForm } from '../hooks/forms/useContactForm';
 import {
   buildContactRequest,
   deskFor,
   requestTopics,
   topicByValue,
   useSentRequest,
-} from '../lib/request-email';
-import { useSeo } from '../lib/seo';
-import { localBusinessSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+} from '../services/requests/RequestEmailService';
+import { useSeo } from '../hooks/seo/useSEO';
+import { localBusinessSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Contact Southbelt: Houston, San Marcos and Dallas',

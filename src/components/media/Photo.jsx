@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { photo } from '../../content/photos';
+import { photo } from '../../constants/photos/PhotoConstants';
 
 /**
  * One of the company's photographs, with every cut in the srcset and the

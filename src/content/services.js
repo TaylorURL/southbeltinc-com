@@ -19,7 +19,7 @@
  * short `eyebrow` that sits over its name there.
  */
 
-import { company } from './company.js';
+import { company } from '../constants/company/CompanyConstants.js';
 
 export const services = [
   {

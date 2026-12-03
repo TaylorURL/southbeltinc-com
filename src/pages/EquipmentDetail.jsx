@@ -5,13 +5,13 @@ import CallToAction from '../components/sections/CallToAction';
 import EquipmentCard from '../components/sections/EquipmentCard';
 import PageHeader from '../components/sections/PageHeader';
 import NotFound from './NotFound';
-import { company, mainPhone, phoneHref } from '../content/company';
-import { equipmentBySlug, equipmentGroups } from '../content/equipment';
-import { specsBySlug } from '../content/equipment-specs';
-import { equipmentQuoteHref } from '../lib/request-email';
-import { fitDescription, useSeo } from '../lib/seo';
-import { breadcrumbSchema, equipmentSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
+import { equipmentBySlug, equipmentGroups } from '../constants/equipment/EquipmentConstants';
+import { specsBySlug } from '../constants/equipment/EquipmentSpecConstants';
+import { equipmentQuoteHref } from '../services/requests/RequestEmailService';
+import { fitDescription, useSeo } from '../hooks/seo/useSEO';
+import { breadcrumbSchema, equipmentSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 const groupBySlug = Object.fromEntries(equipmentGroups.map((group) => [group.slug, group]));
 

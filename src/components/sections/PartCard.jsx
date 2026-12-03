@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from 'lucide-react';
-import { categoryBySlug } from '../../content/part-categories';
-import { useQuote } from '../../lib/quote-context';
-import { iconSize } from '../../lib/icon-size';
+import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
+import { useQuote } from '../../context/quotes/QuoteContext';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * One line of the catalog: its category, its name, the brands the counter

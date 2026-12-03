@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { withBuildRefresh } from './chunk-recovery';
+import { withBuildRefresh } from '../utils/loading/ChunkRecoveryUtility';
 
 /**
  * A route split into its own chunk, which can be fetched before anybody asks

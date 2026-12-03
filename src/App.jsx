@@ -7,7 +7,7 @@ import RoutePreloader from './components/app/RoutePreloader';
 import ScrollToTop from './components/app/ScrollToTop';
 import { QuoteProvider } from './components/app/QuoteProvider';
 import Home from './pages/Home';
-import { lazyRoute } from './lib/lazy-route';
+import { lazyRoute } from './utils/loading/LazyRouteUtility';
 
 /**
  * Every route but the home page is its own chunk. Imported statically, the

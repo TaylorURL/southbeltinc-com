@@ -1,7 +1,7 @@
 import { MapPin, Phone } from 'lucide-react';
 import Photo from '../media/Photo';
-import { addressOf, company, mapHref, telHref } from '../../content/company';
-import { iconSize } from '../../lib/icon-size';
+import { addressOf, company, mapHref, telHref } from '../../constants/company/CompanyConstants';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * The three yards as cards: headquarters first, ringed in tan, then the two

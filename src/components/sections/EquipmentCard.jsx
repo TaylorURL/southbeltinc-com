@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Photo from '../media/Photo';
-import { keepModelsWhole } from '../../lib/keep-models-whole';
+import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
 /**
  * A photo card for a machine or a group of them: the photograph on top, a navy

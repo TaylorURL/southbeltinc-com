@@ -1,4 +1,4 @@
-import { keepModelsWhole } from '../../lib/keep-models-whole';
+import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
 /**
  * The opening of a content section: a navy eyebrow, an extra-bold heading, and

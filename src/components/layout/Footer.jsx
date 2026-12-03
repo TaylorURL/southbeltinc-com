@@ -10,9 +10,16 @@
 import { Link } from 'react-router-dom';
 import { Facebook } from 'lucide-react';
 import Logo from './Logo';
-import { addressOf, company, mainPhone, mapHref, phoneHref, telHref } from '../../content/company';
-import { iconSize } from '../../lib/icon-size';
-import { currentYear } from '../../lib/local-time';
+import {
+  addressOf,
+  company,
+  mainPhone,
+  mapHref,
+  phoneHref,
+  telHref,
+} from '../../constants/company/CompanyConstants';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
+import { currentYear } from '../../utils/time/LocalTimeUtility';
 
 const columns = [
   {

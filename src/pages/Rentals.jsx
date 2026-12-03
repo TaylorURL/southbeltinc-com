@@ -10,19 +10,19 @@ import ContactFields from '../components/forms/ContactFields';
 import FormErrorSummary from '../components/forms/FormErrorSummary';
 import FormField from '../components/forms/FormField';
 import SentRequest from '../components/forms/SentRequest';
-import { company } from '../content/company';
+import { company } from '../constants/company/CompanyConstants';
 import {
   rentalFaqs,
   rentalFleet,
   rentalFreight,
   rentalSteps,
   rentalTimeFrames,
-} from '../content/rentals';
-import { focusField, useContactForm } from '../lib/contact-form';
-import { buildRentalRequest, useSentRequest } from '../lib/request-email';
-import { useSeo } from '../lib/seo';
-import { faqSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+} from '../constants/rentals/RentalConstants';
+import { focusField, useContactForm } from '../hooks/forms/useContactForm';
+import { buildRentalRequest, useSentRequest } from '../services/requests/RequestEmailService';
+import { useSeo } from '../hooks/seo/useSEO';
+import { faqSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Equipment Rentals: Blowers, Tanks, an Auger and a Crane',

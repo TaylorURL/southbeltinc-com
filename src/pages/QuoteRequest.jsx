@@ -6,12 +6,12 @@ import FormErrorSummary from '../components/forms/FormErrorSummary';
 import FormField from '../components/forms/FormField';
 import SentRequest from '../components/forms/SentRequest';
 import PageHeader from '../components/sections/PageHeader';
-import { company } from '../content/company';
-import { focusField, useContactForm } from '../lib/contact-form';
-import { useQuote } from '../lib/quote-context';
-import { buildQuoteRequest, useSentRequest } from '../lib/request-email';
-import { useSeo } from '../lib/seo';
-import { iconSize } from '../lib/icon-size';
+import { company } from '../constants/company/CompanyConstants';
+import { focusField, useContactForm } from '../hooks/forms/useContactForm';
+import { useQuote } from '../context/quotes/QuoteContext';
+import { buildQuoteRequest, useSentRequest } from '../services/requests/RequestEmailService';
+import { useSeo } from '../hooks/seo/useSEO';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Your Parts Quote List',

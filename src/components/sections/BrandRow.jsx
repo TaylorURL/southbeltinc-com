@@ -1,4 +1,4 @@
-import { brandLogo } from '../../content/brands';
+import { brandLogo } from '../../constants/brands/BrandConstants';
 
 /**
  * The makers' logos, grey until the pointer reaches them, so a row of sixteen

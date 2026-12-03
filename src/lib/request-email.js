@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { company } from '../content/company';
+import { company } from '../constants/company/CompanyConstants';
 
 /**
  * Requests leave as email rather than through a backend, so the site has no

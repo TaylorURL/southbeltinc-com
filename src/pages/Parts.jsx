@@ -6,14 +6,14 @@ import CallToAction from '../components/sections/CallToAction';
 import FaqList from '../components/sections/FaqList';
 import PageHeader from '../components/sections/PageHeader';
 import PartCard from '../components/sections/PartCard';
-import { brands } from '../content/brands';
-import { company } from '../content/company';
-import { partsFaqs } from '../content/faq';
-import { categoryBySlug, partCategories } from '../content/part-categories';
-import { searchParts } from '../content/parts';
-import { fitDescription, useSeo } from '../lib/seo';
-import { faqSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { brands } from '../constants/brands/BrandConstants';
+import { company } from '../constants/company/CompanyConstants';
+import { partsFaqs } from '../constants/faqs/FAQConstants';
+import { categoryBySlug, partCategories } from '../constants/parts/PartCategoryConstants';
+import { searchParts } from '../constants/parts/PartConstants';
+import { fitDescription, useSeo } from '../hooks/seo/useSEO';
+import { faqSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 /**
  * The catalog filters by query string, so the head follows the category in

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { mainPhone, phoneHref } from '../../content/company';
+import { mainPhone, phoneHref } from '../../constants/company/CompanyConstants';
 
 /**
  * The closing band, in the brochure tan, repeated at the foot of the content

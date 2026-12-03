@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { iconSize } from '../../lib/icon-size';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * The trail above a nested page. It is built from the same list the

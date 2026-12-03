@@ -3,10 +3,10 @@ import { ArrowRight, Check, Download } from 'lucide-react';
 import CallToAction from '../components/sections/CallToAction';
 import PageHeader from '../components/sections/PageHeader';
 import Photo from '../components/media/Photo';
-import { services } from '../content/services';
-import { useSeo } from '../lib/seo';
-import { serviceSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { services } from '../constants/services/ServiceConstants';
+import { useSeo } from '../hooks/seo/useSEO';
+import { serviceSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Batch Plant Service, Parts and Belt Installation in Texas',

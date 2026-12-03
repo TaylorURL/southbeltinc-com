@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { company, indexable } from '../content/company';
+import { company, indexable } from '../constants/company/CompanyConstants';
 
 /**
  * The site renders on the client, so every tag a crawler or a link preview reads

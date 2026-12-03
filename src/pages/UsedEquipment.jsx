@@ -4,11 +4,16 @@ import CallToAction from '../components/sections/CallToAction';
 import FaqList from '../components/sections/FaqList';
 import PageHeader from '../components/sections/PageHeader';
 import Photo from '../components/media/Photo';
-import { company, mainPhone, phoneHref } from '../content/company';
-import { formatPrice, usedDisclaimer, usedEquipment, usedFaqs } from '../content/used-equipment';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema, faqSchema, usedListingSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
+import {
+  formatPrice,
+  usedDisclaimer,
+  usedEquipment,
+  usedFaqs,
+} from '../constants/equipment/UsedEquipmentConstants';
+import { useSeo } from '../hooks/seo/useSEO';
+import { breadcrumbSchema, faqSchema, usedListingSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Used Concrete Plant Equipment for Sale in Texas',

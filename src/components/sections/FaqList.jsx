@@ -1,6 +1,6 @@
 import { useId, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { iconSize } from '../../lib/icon-size';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * Questions as a set of things to open: a card apiece, the answer revealed in

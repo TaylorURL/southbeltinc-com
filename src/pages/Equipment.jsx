@@ -5,10 +5,10 @@ import EquipmentCard from '../components/sections/EquipmentCard';
 import PageHeader from '../components/sections/PageHeader';
 import SectionHeading from '../components/sections/SectionHeading';
 import Photo from '../components/media/Photo';
-import { equipment, equipmentGroups, equipmentIn } from '../content/equipment';
-import { useSeo } from '../lib/seo';
-import { breadcrumbSchema, equipmentSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { equipment, equipmentGroups, equipmentIn } from '../constants/equipment/EquipmentConstants';
+import { useSeo } from '../hooks/seo/useSEO';
+import { breadcrumbSchema, equipmentSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Concrete Batch Plants, Pugmills, Blowers and Conveyors',

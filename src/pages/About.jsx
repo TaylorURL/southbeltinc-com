@@ -11,10 +11,10 @@ import LocationCards from '../components/sections/LocationCards';
 import PageHeader from '../components/sections/PageHeader';
 import SectionHeading from '../components/sections/SectionHeading';
 import Photo from '../components/media/Photo';
-import { company } from '../content/company';
-import { useSeo } from '../lib/seo';
-import { localBusinessSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { company } from '../constants/company/CompanyConstants';
+import { useSeo } from '../hooks/seo/useSEO';
+import { localBusinessSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'About Southbelt Repair and Supply Inc.',

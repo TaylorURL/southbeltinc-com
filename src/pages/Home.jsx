@@ -8,15 +8,15 @@ import LocationCards from '../components/sections/LocationCards';
 import PartTile from '../components/sections/PartTile';
 import SectionHeading from '../components/sections/SectionHeading';
 import Photo from '../components/media/Photo';
-import { featuredBrands } from '../content/brands';
-import { company } from '../content/company';
-import { equipmentBySlug } from '../content/equipment';
-import { faqs } from '../content/faq';
-import { featuredCategories } from '../content/part-categories';
-import { featuredServices } from '../content/services';
-import { useSeo } from '../lib/seo';
-import { faqSchema, localBusinessSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { featuredBrands } from '../constants/brands/BrandConstants';
+import { company } from '../constants/company/CompanyConstants';
+import { equipmentBySlug } from '../constants/equipment/EquipmentConstants';
+import { faqs } from '../constants/faqs/FAQConstants';
+import { featuredCategories } from '../constants/parts/PartCategoryConstants';
+import { featuredServices } from '../constants/services/ServiceConstants';
+import { useSeo } from '../hooks/seo/useSEO';
+import { faqSchema, localBusinessSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 export const metadata = {
   title: 'Concrete Batch Plants, Parts and Repair in Texas',

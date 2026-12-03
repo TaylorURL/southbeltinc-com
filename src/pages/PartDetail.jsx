@@ -6,15 +6,15 @@ import CallToAction from '../components/sections/CallToAction';
 import FormField from '../components/forms/FormField';
 import PartCard from '../components/sections/PartCard';
 import NotFound from './NotFound';
-import { company } from '../content/company';
-import { categoryBySlug } from '../content/part-categories';
-import { equipmentBySlug } from '../content/equipment';
-import { serviceBySlug } from '../content/services';
-import { partBySlug, parts } from '../content/parts';
-import { useQuote } from '../lib/quote-context';
-import { fitDescription, useSeo } from '../lib/seo';
-import { breadcrumbSchema, partSchema } from '../lib/structured-data';
-import { iconSize } from '../lib/icon-size';
+import { company } from '../constants/company/CompanyConstants';
+import { categoryBySlug } from '../constants/parts/PartCategoryConstants';
+import { equipmentBySlug } from '../constants/equipment/EquipmentConstants';
+import { serviceBySlug } from '../constants/services/ServiceConstants';
+import { partBySlug, parts } from '../constants/parts/PartConstants';
+import { useQuote } from '../context/quotes/QuoteContext';
+import { fitDescription, useSeo } from '../hooks/seo/useSEO';
+import { breadcrumbSchema, partSchema } from '../utils/seo/StructuredDataUtility';
+import { iconSize } from '../constants/icons/IconSizeConstants';
 
 /** Head metadata for one part page, built from the catalog entry it renders. */
 export const metadata = (part) => ({

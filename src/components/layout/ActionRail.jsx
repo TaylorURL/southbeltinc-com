@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ClipboardList, Phone } from 'lucide-react';
-import { phoneHref } from '../../content/company';
-import { iconSize } from '../../lib/icon-size';
+import { phoneHref } from '../../constants/company/CompanyConstants';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 /**
  * The two actions the site exists to produce, pinned to the bottom edge on

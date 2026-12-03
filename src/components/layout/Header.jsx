@@ -22,13 +22,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ClipboardList, Phone } from 'lucide-react';
-import { company, telHref } from '../../content/company';
-import { equipmentGroups, equipmentIn } from '../../content/equipment';
-import { useQuote } from '../../lib/quote-context';
-import { keepModelsWhole } from '../../lib/keep-models-whole';
+import { company, telHref } from '../../constants/company/CompanyConstants';
+import { equipmentGroups, equipmentIn } from '../../constants/equipment/EquipmentConstants';
+import { useQuote } from '../../context/quotes/QuoteContext';
+import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 import Logo from './Logo';
 import Photo from '../media/Photo';
-import { iconSize } from '../../lib/icon-size';
+import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 const flat = [
   { to: '/parts', label: 'Parts' },

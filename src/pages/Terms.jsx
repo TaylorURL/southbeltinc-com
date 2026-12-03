@@ -1,7 +1,7 @@
 import PageHeader from '../components/sections/PageHeader';
-import { company, mainPhone, phoneHref } from '../content/company';
-import { usedDisclaimer } from '../content/used-equipment';
-import { useSeo } from '../lib/seo';
+import { company, mainPhone, phoneHref } from '../constants/company/CompanyConstants';
+import { usedDisclaimer } from '../constants/equipment/UsedEquipmentConstants';
+import { useSeo } from '../hooks/seo/useSEO';
 
 /**
  * The terms describe this website, not the service agreement behind a job. The
