@@ -1,24 +1,5 @@
-/**
- * The frame's top: a black strip with the three yards' numbers, and a white bar
- * with the logo, six destinations and the one action.
- *
- * Equipment is the one destination that is a set rather than a page - nine
- * machines in three groups, plus the used list - so it is the one trigger that
- * opens a panel. The panel runs the full width of the screen under the bar and
- * lays the three groups side by side, each machine with its photo and one
- * line, because a visitor choosing a plant reads across the groups to find the
- * right one, and a single column of nine names is a list to scroll rather than
- * a set to compare.
- *
- * The dim behind an open panel or menu starts at the bar's bottom edge. It is
- * drawn inside the header, so laid over the whole screen it would also sit on
- * the bar's own white ground and grey the bar out from under its links.
- *
- * The strip carries the numbers because a plant that is down is a phone call
- * before it is a page visit, and the yard a caller wants is the nearest one. It
- * scrolls away with the page; the bar is what sticks, which is why the header
- * height token counts the bar alone.
- */
+// The equipment panel lays the three groups side by side so visitors can compare across them.
+// The dim starts at the bottom of the bar; laid over the whole screen it would grey out the bar itself.
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ClipboardList, Phone } from 'lucide-react';
@@ -83,12 +64,10 @@ export default function Header() {
     <>
       <UtilityBar />
 
-      {/* The height sits on the bar rather than on the row inside it, so the
-          hairline is drawn inside --header-height, the number the rest of the
-          page offsets against, instead of adding a pixel to it. */}
-      {/* Leaving the whole bar closes the panel, rather than leaving the
-          trigger: the panel hangs below the bar but is inside it, so the
-          pointer can travel from the trigger down into the panel. */}
+      {/* The height sits on the bar, not the row inside it, so the hairline stays inside
+         --header-height instead of adding a pixel to it. */}
+      {/* Closes on leaving the whole bar, not the trigger, so the pointer can travel down
+         into the panel. */}
       <header
         className="sticky top-0 z-sticky-nav h-header border-b border-line bg-header"
         onMouseLeave={closePanel}
@@ -170,9 +149,8 @@ export default function Header() {
           </div>
         </div>
 
-        {/* The dim lets the pointer through: the panel opens on a hover, so
-            moving off it onto the page is what closes it, and a click there
-            lands on the page rather than on a sheet over it. */}
+        {/* The dim lets the pointer through: moving onto the page closes the hover panel,
+           and a click lands on the page. */}
         {panelOpen && (
           <>
             <div
@@ -194,11 +172,8 @@ export default function Header() {
               aria-hidden="true"
               className="fade-in absolute inset-x-0 top-full z-behind h-[100dvh] bg-overlay active:transform-none lg:hidden"
             />
-            {/* The menu is measured against the visible viewport and scrolls
-                inside itself, so every destination stays reachable on a short
-                screen instead of running off the bottom with nothing to drag.
-                Containing the overscroll stops the page behind it moving when
-                the list reaches its end. */}
+            {/* Sized to the visible viewport and scrolls inside itself, so every link stays
+               reachable on a short screen; contained overscroll keeps the page behind still. */}
             <nav
               className="drop-in relative max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-contain border-b border-line bg-header shadow-card-hover lg:hidden"
               aria-label="Main"
@@ -226,11 +201,6 @@ export default function Header() {
   );
 }
 
-/**
- * The black strip above the bar: what the company is on the left, in tan, and
- * the three yards' numbers on the right. On a phone the line about the company
- * goes, and the numbers scroll as one row rather than wrapping into three.
- */
 function UtilityBar() {
   return (
     <div className="utility-bar band-dark">
@@ -291,16 +261,8 @@ function EquipmentTrigger({ open, onOpen, onClose }) {
   );
 }
 
-/**
- * The equipment panel: the three groups as columns, each machine with its photo
- * and the one fact that tells it from its neighbours, then a navy card for the
- * two other ways to get equipment - used, and rented. The foot row is the way
- * into the full list.
- *
- * The photos are decorative here, because the name beside each one says what
- * it is, so they carry no alt text of their own and are only fetched once the
- * panel first opens.
- */
+// The photos are decorative (the name beside each says what it is), so they have no alt text
+// and load only when the panel first opens.
 function EquipmentPanel({ onNavigate }) {
   return (
     <div

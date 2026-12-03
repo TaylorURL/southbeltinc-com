@@ -2,13 +2,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * The trail above a nested page. It is built from the same list the
- * BreadcrumbList structured data is, so a crumb cannot be shown to a reader and
- * withheld from a crawler or the other way round. On a phone it scrolls as one
- * row rather than wrapping: a trail broken over two lines stops reading as a
- * path.
- */
+// Built from the same list as the BreadcrumbList structured data, so readers and crawlers see the same trail.
 export default function Breadcrumbs({ trail }) {
   return (
     <nav aria-label="Breadcrumb" className="border-b border-line bg-surface-sunken">

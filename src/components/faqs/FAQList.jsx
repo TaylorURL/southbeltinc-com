@@ -2,15 +2,8 @@ import { useId, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * Questions as a set of things to open: a card apiece, the answer revealed in
- * place. Native disclosure, so it works before the bundle runs and a find in
- * page reaches a closed answer.
- *
- * One answer is open at a time. The shared `name` is what does it in a browser
- * that knows exclusive disclosure, before any script runs; the toggle handler
- * does the same for one that does not, by closing the others when one opens.
- */
+// Native <details>, so it works before the bundle runs and find-in-page reaches closed answers.
+// The shared `name` keeps one open where the browser supports it; the toggle handler does it elsewhere.
 export default function FaqList({ faqs }) {
   const name = useId();
   const listRef = useRef(null);

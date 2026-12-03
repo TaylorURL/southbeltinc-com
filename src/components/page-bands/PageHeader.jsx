@@ -1,20 +1,7 @@
 import Photo from '../photos/Photo';
 import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
-/**
- * The navy band at the top of every page below the home page. It is the home
- * hero's material - the logo's navy, the tan rule before the eyebrow, the heavy
- * italic headline - so every page opens in the same voice.
- *
- * With a `photo`, the band splits the way the home hero does: the type on the
- * navy, the photograph filling the right half to the edge of the screen. A
- * machine page leads with the machine. Without one, the band carries a faint
- * grid so it reads as the same material rather than a flat fill.
- *
- * Every gap lives on a container rather than on the element below it, because
- * three of the four children are optional: a margin belonging to the survivor
- * leaves a hole the size of the missing one.
- */
+// Gaps live on containers, not on children, because three of the four children are optional.
 export default function PageHeader({ eyebrow, title, intro, photo, children }) {
   const text = (
     <div className="flex flex-col items-start gap-8">

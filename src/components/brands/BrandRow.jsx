@@ -1,11 +1,6 @@
 import { brandLogo } from '../../constants/brands/BrandConstants';
 
-/**
- * The makers' logos, grey until the pointer reaches them, so a row of sixteen
- * other companies' colours does not outshout the page it sits on. Each logo is
- * cut to the same 3:1 white canvas, trimmed to the mark, so sixteen marks drawn
- * at different sizes read at one size, on a white plate.
- */
+// Logos stay grey until hovered, so sixteen brand colours do not outshout the page.
 export default function BrandRow({ brands, className = '' }) {
   return (
     <ul className={`grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6 ${className}`.trim()}>

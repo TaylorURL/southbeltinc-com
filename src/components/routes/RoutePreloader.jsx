@@ -1,17 +1,7 @@
 import { useEffect } from 'react';
 
-/**
- * Fetches a page's code before the click that asks for it, so moving between
- * pages is a swap rather than a wait.
- *
- * Two triggers. A pointer over a link, a finger landing on one, or focus
- * reaching one fetches that route: the gap between pointing and clicking is
- * usually longer than the chunk takes. And once the first page has finished
- * loading and the browser is idle, every route is fetched, so a visitor who
- * types an address or follows a link from an email still lands on a page
- * that is already here. The idle sweep is skipped on a connection that asks
- * to save data or reports itself as 2G.
- */
+// Fetches a route's chunk on hover, touch or focus, and every chunk once the browser is idle.
+// The idle sweep is skipped on save-data and 2G connections.
 export default function RoutePreloader({ preload, preloadAll }) {
   useEffect(() => {
     const fromEvent = (event) => {

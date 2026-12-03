@@ -3,15 +3,6 @@ import { ArrowRight } from 'lucide-react';
 import Photo from '../photos/Photo';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * A parts category as the counter shows it: the product shot on a white plate,
- * and a black foot with the name and a tan arrow. Built for the navy band, where
- * the white plates and black feet are the contrast.
- *
- * On a phone the tiles sit two to a row, so the plate goes squarer and the foot
- * smaller: one to a row made six tiles a screen and a half of scrolling for
- * what is a list of six names.
- */
 export default function PartTile({ category }) {
   return (
     <Link

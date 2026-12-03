@@ -3,12 +3,7 @@ import Photo from '../photos/Photo';
 import { addressOf, company, mapHref, telHref } from '../../constants/company/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * The three yards as cards: headquarters first, ringed in tan, then the two
- * branches. Each carries the street address, the number large enough to tap,
- * and a map link by address. `detailed` adds the building photo and the yard's
- * own line, for the contact page.
- */
+// `detailed` adds the building photo and the yard's own line, for the contact page.
 export default function LocationCards({ detailed = false, headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
   return (

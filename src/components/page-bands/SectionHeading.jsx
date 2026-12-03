@@ -1,13 +1,6 @@
 import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
-/**
- * The opening of a content section: a navy eyebrow, an extra-bold heading, and
- * an optional line under it, with the section's one action set to the right on
- * a wide screen. `tone="dark"` is for the navy bands, where the eyebrow turns
- * tan and the type white.
- *
- * `id` goes on the heading, so a section can be linked to by name.
- */
+// `tone="dark"` is for the navy bands. `id` goes on the heading so the section can be linked to.
 export default function SectionHeading({ eyebrow, title, intro, id, tone = 'light', children }) {
   const dark = tone === 'dark';
   return (

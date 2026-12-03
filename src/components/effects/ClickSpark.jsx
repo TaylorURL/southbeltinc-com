@@ -1,25 +1,9 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * A burst of short lines thrown outward from wherever the page was pressed.
- *
- * The press states on the controls answer the finger on the control itself.
- * This answers it everywhere else, so a press that lands on the page rather
- * than on a button still produces something. It fires on pointerdown rather
- * than on click so it arrives with the press instead of waiting for the
- * release, which on a held button would be a visible delay.
- *
- * It draws on one full-viewport canvas rather than on inserted elements,
- * because a press can land on any node on the page and mutating that node's
- * subtree to decorate it would disturb layout, risk being clipped by an
- * overflow: hidden ancestor, and on a control disturb its own press animation.
- *
- * The canvas never takes the pointer and is hidden from assistive technology:
- * it carries no information, and a reader who cannot see it has missed nothing.
- */
+// A spark burst wherever the page is pressed. It fires on pointerdown so it lands with the press, not the release.
+// Drawn on one canvas so it never touches the layout or clipping of the pressed element.
 
-// Spark geometry, in CSS pixels. The count reads as a compass rose rather than
-// as a scatter: eight even points, like the rivets on a plate.
+// Spark geometry, in CSS pixels.
 const SPARK_COUNT = 8;
 const SPARK_RADIUS = 20;
 const SPARK_LENGTH = 10;
@@ -32,9 +16,7 @@ const easeQuartOut = (t) => 1 - (1 - t) ** 4;
 
 export default function ClickSpark() {
   const canvasRef = useRef(null);
-  // Live sparks, and the animation frame that is draining them. Both are refs
-  // because the draw loop runs outside React and must not re-render the tree on
-  // every frame.
+  // Refs, because the draw loop runs outside React and must not re-render on every frame.
   const sparks = useRef([]);
   const frame = useRef(null);
 
@@ -45,15 +27,13 @@ export default function ClickSpark() {
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // The accent is read back off the stylesheet rather than restated here, so
-    // the colour stays defined in exactly one place.
+    // Read from the stylesheet so the accent is defined in one place.
     let stroke = '';
     const readAccent = () => {
       stroke = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     };
 
-    // A canvas backing store sized to the device pixel ratio keeps a 2px line
-    // from landing blurry on a retina screen. Drawing stays in CSS pixels.
+    // A backing store sized to the device pixel ratio keeps lines sharp on retina; drawing stays in CSS pixels.
     const size = () => {
       const ratio = window.devicePixelRatio || 1;
       canvas.width = Math.floor(window.innerWidth * ratio);
@@ -70,9 +50,6 @@ export default function ClickSpark() {
       context.strokeStyle = stroke;
       context.lineWidth = LINE_WIDTH;
       context.lineCap = 'round';
-      // Each spark is a line whose near end travels out from the click point
-      // while its length shrinks, so the burst reads as thrown rather than as
-      // grown. A spark past its duration is dropped on the frame it expires.
       sparks.current = sparks.current.filter((spark) => {
         const elapsed = now - spark.start;
         if (elapsed >= DURATION) return false;
@@ -91,8 +68,7 @@ export default function ClickSpark() {
       if (sparks.current.length > 0) {
         frame.current = requestAnimationFrame(draw);
       } else {
-        // The last frame leaves the canvas painted, so it is wiped once here
-        // rather than by keeping an empty loop running to do it.
+        // The last frame leaves the canvas painted, so it is wiped once here.
         clear();
         frame.current = null;
       }
@@ -100,8 +76,7 @@ export default function ClickSpark() {
 
     const onPointerDown = (event) => {
       if (motionQuery.matches) return;
-      // Left button only. A right-click is opening a context menu and does not
-      // want a flourish underneath it, and a middle-click is opening a tab.
+      // Left button only: a right-click opens a menu and a middle-click opens a tab.
       if (event.button !== 0) return;
       const start = performance.now();
       for (let i = 0; i < SPARK_COUNT; i += 1) {

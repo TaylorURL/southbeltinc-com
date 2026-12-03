@@ -2,17 +2,8 @@ import { Link } from 'react-router-dom';
 import Photo from '../photos/Photo';
 import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';
 
-/**
- * A photo card for a machine or a group of them: the photograph on top, a navy
- * eyebrow, a black heading and one line. The whole card is the link, through
- * the heading's stretched hit area, so the lift on hover promises a click the
- * card can honor.
- *
- * `plate` draws the photo on white and contains it rather than cropping it, for
- * a cut-out shot on white. `wide` is for a card sitting two across the page,
- * where the usual photo would stand taller than the row needs; it crops the
- * photo to a wider frame and asks for a larger cut.
- */
+// `plate` shows a cut-out photo whole on white instead of cropping it.
+// `wide` is for cards two across; it crops the photo wider and asks for a larger cut.
 export default function EquipmentCard({
   to,
   eyebrow,

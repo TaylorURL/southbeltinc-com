@@ -4,11 +4,6 @@ import { categoryBySlug } from '../../constants/parts/PartCategoryConstants';
 import { useQuote } from '../../context/quotes/QuoteContext';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * One line of the catalog: its category, its name, the brands the counter
- * carries for it, and the two things a visitor does with it - put it on the
- * quote list, or read what a quote for it needs.
- */
 export default function PartCard({ part }) {
   const { addItem, has } = useQuote();
   const onList = has(part.slug);
