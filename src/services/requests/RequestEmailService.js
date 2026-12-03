@@ -1,7 +1,7 @@
 import { company } from '../../constants/companies/CompanyConstants';
 
-// Requests leave as mailto email: no backend, no stored customer data. Plant, pugmill and equipment quotes go to quotes@, rentals to rentals@, the rest to sales@.
-// The plain text is built apart from the link so the page can show it when no mail program opens.
+// Requests leave as mailto email, with no backend and no stored customer data. Plain text is
+// built apart from the link so the page can show it when no mail program opens.
 
 // `value` is what a link passes as `?topic=` to open the form with that topic chosen.
 export const requestTopics = [
