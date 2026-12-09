@@ -64,10 +64,8 @@ export default function Header() {
     <>
       <UtilityBar />
 
-      {/* The height sits on the bar, not the row inside it, so the hairline stays inside
-         --header-height instead of adding a pixel to it. */}
-      {/* Closes on leaving the whole bar, not the trigger, so the pointer can travel down
-         into the panel. */}
+      {/* Height on the bar keeps the hairline inside --header-height instead of adding a pixel.
+         Closing on leaving the whole bar lets the pointer travel down into the panel. */}
       <header
         className="sticky top-0 z-sticky-nav h-header border-b border-line bg-header"
         onMouseLeave={closePanel}
