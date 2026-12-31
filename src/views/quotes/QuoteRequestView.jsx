@@ -9,7 +9,7 @@ import PageHeader from '../../components/page-bands/PageHeader';
 import { company } from '../../constants/companies/CompanyConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
 import { useQuote } from '../../hooks/quotes/useQuote';
-import { buildQuoteRequest } from '../../services/requests/RequestEmailService';
+import { buildQuoteRequest } from '../../utils/requests/RequestEmailUtility';
 import { useSentRequest } from '../../hooks/requests/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
@@ -42,6 +42,23 @@ export default function QuoteRequestView() {
     send(buildQuoteRequest({ contact, items, notes, yard }));
   }
 
+  const clearedNote =
+    cleared &&
+    `${cleared.length} ${cleared.length === 1 ? 'part is' : 'parts are'} off the list. Put them back if that was not what you meant.`;
+  const undoButton = cleared && (
+    <button
+      type="button"
+      onClick={() => {
+        restore(cleared);
+        setCleared(null);
+      }}
+      className="btn btn-lg btn-action"
+    >
+      <Undo2 size={iconSize.text} aria-hidden="true" />
+      Undo Clear
+    </button>
+  );
+
   return (
     <>
       <PageHeader
@@ -61,9 +78,7 @@ export default function QuoteRequestView() {
               />
               <h2 className="text-xl">{cleared ? 'List cleared' : 'Nothing on the list yet'}</h2>
               {cleared ? (
-                <p className="max-w-md text-ink-muted">
-                  {`${cleared.length} ${cleared.length === 1 ? 'part is' : 'parts are'} off the list. Put them back if that was not what you meant.`}
-                </p>
+                <p className="max-w-md text-ink-muted">{clearedNote}</p>
               ) : (
                 <p className="max-w-md text-ink-muted">
                   Add parts from the catalog and they&apos;ll collect here until you send them.
@@ -72,19 +87,7 @@ export default function QuoteRequestView() {
             </div>
             {/* Undo rather than a confirm dialog: the action is one click to reverse. */}
             <div className="flex flex-col gap-3 sm:flex-row">
-              {cleared && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    restore(cleared);
-                    setCleared(null);
-                  }}
-                  className="btn btn-lg btn-action"
-                >
-                  <Undo2 size={iconSize.text} aria-hidden="true" />
-                  Undo Clear
-                </button>
-              )}
+              {undoButton}
               <Link to="/parts" className="btn btn-lg btn-primary">
                 Browse Parts
               </Link>
@@ -111,6 +114,14 @@ export default function QuoteRequestView() {
                 </button>
               </div>
 
+              {/* Another tab can add a part after a clear, so the way back stays with a filled list. */}
+              {cleared && (
+                <div className="flex flex-col items-start gap-3 rounded-md border border-line-strong bg-surface-sunken p-5">
+                  <p className="text-sm text-ink-muted">{clearedNote}</p>
+                  {undoButton}
+                </div>
+              )}
+
               <ul className="flex flex-col gap-6">
                 {items.map((item) => (
                   <li key={item.slug} className="card flex flex-col gap-6 p-5">
@@ -125,7 +136,10 @@ export default function QuoteRequestView() {
                       </h3>
                       <button
                         type="button"
-                        onClick={() => removeItem(item.slug)}
+                        onClick={() => {
+                          removeItem(item.slug);
+                          setCleared(null);
+                        }}
                         className="icon-btn text-ink-faint hover:bg-danger-surface hover:text-danger"
                         aria-label={`Remove ${item.name}`}
                       >

@@ -5,7 +5,7 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import EquipmentCard from '../../components/equipment/EquipmentCard';
 import FAQList from '../../components/faqs/FAQList';
 import LocationCards from '../../components/locations/LocationCards';
-import PartTile from '../../components/parts/PartTile';
+import PartTile from './parts/PartTile';
 import SectionHeading from '../../components/page-bands/SectionHeading';
 import Photo from '../../components/photos/Photo';
 import { featuredBrands } from '../../constants/brands/BrandConstants';
@@ -30,8 +30,7 @@ export const metadata = {
 const stats = [
   { value: `Since ${company.foundedYear}`, label: 'Servicing concrete batch plants' },
   { value: '3 Texas Yards', label: 'Houston, San Marcos and Dallas' },
-  // The count, not the three names, which wrapped to three lines and broke the
-  // row's alignment.
+  // A count, because the three names take three lines and break the row's alignment.
   { value: '3 Plant Models', label: 'BP-14, DP-12 and SBM-12, built in-house' },
   { value: '24/7', label: 'Repair availability' },
 ];

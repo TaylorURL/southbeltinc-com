@@ -3,14 +3,14 @@
 ## Requests
 
 - There is no backend. A request is a mailto link the browser builds: plant, pugmill and equipment quotes go to quotes@, rentals to rentals@, and parts, service and everything else to sales@. Also show the message on screen, for visitors with no mail client.
-- The parts quote list lives in `localStorage`.
+- The parts quote list lives in `localStorage`, shared by every open tab. Change it only through `QuoteContext`, which edits the stored list, so no tab writes over another's parts.
 
 ## Site facts
 
 - Machines, specs, services, parts, brands, rentals, used equipment and the FAQ live in `src/constants/<domain>/`.
 - Keep the spec tables in `src/constants/equipment/EquipmentSpecConstants.js` loading only on the detail page.
 - Every figure must match what the company publishes. When the site and a brochure disagree, the brochure wins.
-- `scripts/generate-crawl-files.mjs` runs before each build. It imports those constants files by path and writes the sitemap, `robots.txt`, `llms.txt`, the LocalBusiness JSON-LD and the nav into `index.html`. Moving a constants file means updating its path there.
+- `scripts/CrawlFileService.mjs` runs before each build. It imports those constants files and two `src/utils/` modules by path and writes the sitemap, `robots.txt`, `llms.txt`, the LocalBusiness JSON-LD and the nav into `index.html`. Moving one of them means updating its path there, and what they import must name its `.js` extension, because plain Node loads them.
 
 ## Indexing
 

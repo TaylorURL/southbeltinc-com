@@ -3,7 +3,7 @@
 
 const RELOAD_MARK = 'southbelt.build-refresh.v1';
 
-/* Named in index.html, where the reporter listens for it. */
+// Named in index.html, where the reporter listens for it.
 const REFRESH_EVENT = 'southbelt:build-refresh';
 
 // An unreadable store counts as an allowance already spent, or a missing chunk would
@@ -32,13 +32,8 @@ function releaseReload() {
   }
 }
 
-/**
- * Wraps a dynamic-import loader so a chunk missing from the served build
- * refreshes the page instead of failing the render.
- *
- * @param {() => Promise<unknown>} loader Dynamic import of a route or component.
- * @returns {() => Promise<unknown>} The same loader, with the refresh attached.
- */
+// Takes a dynamic-import loader and returns one that refreshes the page when the chunk is missing.
+// Once the tab has spent its reload, the import error is thrown to the caller.
 export function withBuildRefresh(loader) {
   return () =>
     loader().then(
@@ -51,8 +46,8 @@ export function withBuildRefresh(loader) {
         spendReload();
         window.dispatchEvent(new Event(REFRESH_EVENT));
         window.location.reload();
-        /* The reload is already under way. Settling this promise either way
-           would only put something on screen for the instant before it. */
+        // The reload is already under way. Settling this promise either way
+        // would only put something on screen for the instant before it.
         return new Promise(() => {});
       }
     );

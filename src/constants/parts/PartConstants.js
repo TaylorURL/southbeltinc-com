@@ -1,5 +1,5 @@
 // `slug` is a permanent URL: retire a part by deleting it (its page 404s), never by renaming.
-// `askFor` lists what a quote needs; the part page and the quote request both show it.
+// `askFor` lists what a quote needs; the part page shows it.
 
 const plantDetails = ['Plant make and model', 'Where the part goes on the plant'];
 const partDetails = [
@@ -455,15 +455,3 @@ export const parts = [
 
 /** Lookup for the part detail route. */
 export const partBySlug = Object.fromEntries(parts.map((part) => [part.slug, part]));
-
-// Free-text match on the name, brands, purpose and search phrases.
-export function searchParts(query) {
-  const term = query.trim().toLowerCase();
-  if (!term) return parts;
-  return parts.filter((part) =>
-    [part.name, part.summary, part.description, ...part.brands, ...part.keywords]
-      .join(' ')
-      .toLowerCase()
-      .includes(term)
-  );
-}

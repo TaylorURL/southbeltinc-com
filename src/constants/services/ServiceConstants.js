@@ -1,4 +1,4 @@
-// Drives the services page, the header column and request topics. `slug` is an inbound anchor: add and retire, never rename.
+// `slug` is an inbound anchor: add and retire, never rename.
 // The order is emphasis; the `featured` ones lead the page and fill the home cards.
 
 import { company } from '../companies/CompanyConstants.js';
@@ -232,7 +232,7 @@ export const services = [
   },
 ];
 
-/** Lookup by slug, for the service a request names. */
+/** Lookup for the service a part page links to. */
 export const serviceBySlug = Object.fromEntries(services.map((service) => [service.slug, service]));
 
 /** The services the company leads with, in the order above. */

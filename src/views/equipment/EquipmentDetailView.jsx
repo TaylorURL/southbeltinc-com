@@ -5,11 +5,13 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import EquipmentCard from '../../components/equipment/EquipmentCard';
 import PageHeader from '../../components/page-bands/PageHeader';
 import NotFoundView from '../errors/NotFoundView';
-import { company, mainPhone, phoneHref } from '../../constants/companies/CompanyConstants';
+import { company, mainPhone } from '../../constants/companies/CompanyConstants';
+import { phoneHref } from '../../utils/companies/CompanyLinkUtility';
 import { equipmentBySlug, equipmentGroups } from '../../constants/equipment/EquipmentConstants';
 import { specsBySlug } from '../../constants/equipment/EquipmentSpecConstants';
-import { equipmentQuoteHref } from '../../services/requests/RequestEmailService';
-import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
+import { equipmentQuoteHref } from '../../utils/requests/RequestEmailUtility';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { fitDescription } from '../../utils/seo/DescriptionUtility';
 import { breadcrumbSchema, equipmentSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 

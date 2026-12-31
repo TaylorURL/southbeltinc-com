@@ -130,21 +130,4 @@ export const company = {
 /** Headquarters, whose number is the main line. */
 export const headquarters = company.locations[0];
 
-/** The main number, as printed. */
 export const mainPhone = headquarters.phone;
-
-/** The dialable form of a printed number. */
-export const telHref = (phone) => (phone ? `tel:+1${phone.replace(/[^\d]/g, '')}` : '');
-
-/** The main number's dial link. */
-export const phoneHref = telHref(mainPhone);
-
-/** One line, for a map query or structured data. */
-export const addressOf = (location) =>
-  `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-
-/** A Google Maps search for the street address, which needs no API key. */
-export const mapHref = (location) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${company.name}, ${addressOf(location)}`
-  )}`;

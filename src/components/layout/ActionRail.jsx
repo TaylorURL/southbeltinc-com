@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ClipboardList, Phone } from 'lucide-react';
-import { phoneHref } from '../../constants/companies/CompanyConstants';
+import { phoneHref } from '../../utils/companies/CompanyLinkUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
 // Call and quote, pinned to the bottom edge below desktop. Keep it to two actions so it never becomes a second nav bar.

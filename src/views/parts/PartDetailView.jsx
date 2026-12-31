@@ -12,7 +12,8 @@ import { equipmentBySlug } from '../../constants/equipment/EquipmentConstants';
 import { serviceBySlug } from '../../constants/services/ServiceConstants';
 import { partBySlug, parts } from '../../constants/parts/PartConstants';
 import { useQuote } from '../../hooks/quotes/useQuote';
-import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { fitDescription } from '../../utils/seo/DescriptionUtility';
 import { breadcrumbSchema, partSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
