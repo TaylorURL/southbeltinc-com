@@ -37,31 +37,8 @@ function setJsonLd(data) {
   document.head.appendChild(script);
 }
 
-/**
- * Picks the longest tail that keeps the description inside the ~160-character snippet cut.
- *
- * @param {string} lead The sentence that has to be there.
- * @param {...string} tails Candidate endings, any of which may be dropped.
- */
-export function fitDescription(lead, ...tails) {
-  const base = lead.trim().replace(/\s+/g, ' ');
-  const fitted = tails
-    .map((tail) => `${base} ${tail.trim()}`)
-    .filter((text) => text.length <= 160)
-    .sort((a, b) => b.length - a.length);
-  return fitted[0] || base;
-}
-
-/**
- * @param {object} metadata The route's `metadata` export.
- * @param {string} metadata.title Page title, complete, 30 to 60 characters.
- * @param {string} metadata.description Meta and Open Graph description, one or two sentences.
- * @param {string} [metadata.canonical] Route path for the canonical URL. `null` leaves the
- *   canonical tag alone, for routes like the 404 page that answer at no one address.
- * @param {string} [metadata.robots] Robots directive; unset, the route is indexable.
- * @param {object} [metadata.openGraph] Open Graph fields; `type` defaults to website.
- * @param {object|object[]} [jsonLd] Structured data for the page.
- */
+// `jsonLd` is one object or a list. In a route's `metadata`, a null `canonical` leaves the tag alone,
+// for the 404 page that answers at no one address, and an unset `robots` makes the route indexable.
 export function useSEO(metadata, jsonLd) {
   const { title, description, canonical, robots, openGraph } = metadata;
   const ogType = (openGraph && openGraph.type) || 'website';

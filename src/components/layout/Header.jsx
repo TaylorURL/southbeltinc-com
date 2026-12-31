@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ClipboardList, Phone } from 'lucide-react';
-import { company, telHref } from '../../constants/companies/CompanyConstants';
+import { company } from '../../constants/companies/CompanyConstants';
+import { telHref } from '../../utils/companies/CompanyLinkUtility';
 import { equipmentGroups, equipmentIn } from '../../constants/equipment/EquipmentConstants';
 import { useQuote } from '../../hooks/quotes/useQuote';
 import { keepModelsWhole } from '../../utils/text/KeepModelsWholeUtility';

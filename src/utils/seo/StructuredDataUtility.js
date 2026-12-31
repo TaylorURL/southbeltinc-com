@@ -1,5 +1,5 @@
 // The extension is spelled out so this module loads in plain Node, where the
-// crawl-file generator imports it, as well as through the bundler.
+// crawl-file script imports it, as well as through the bundler.
 import { company, mainPhone } from '../../constants/companies/CompanyConstants.js';
 
 // Google drops a block that references a field it cannot verify, so a blank field in
@@ -8,7 +8,6 @@ import { company, mainPhone } from '../../constants/companies/CompanyConstants.j
 const orgId = `${company.url}/#organization`;
 const yardId = (location) => `${company.url}/#yard-${location.slug}`;
 
-/** One yard as its own LocalBusiness, carrying its address and number. */
 function yardSchema(location) {
   const schema = {
     '@type': 'LocalBusiness',
@@ -83,7 +82,6 @@ export function localBusinessSchema() {
   return schema;
 }
 
-/** One service, tied back to the business identity. */
 export function serviceSchema(service) {
   return {
     '@context': 'https://schema.org',

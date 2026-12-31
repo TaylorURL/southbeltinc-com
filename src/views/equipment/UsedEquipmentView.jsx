@@ -4,13 +4,14 @@ import CallToAction from '../../components/page-bands/CallToAction';
 import FAQList from '../../components/faqs/FAQList';
 import PageHeader from '../../components/page-bands/PageHeader';
 import Photo from '../../components/photos/Photo';
-import { company, mainPhone, phoneHref } from '../../constants/companies/CompanyConstants';
+import { company, mainPhone } from '../../constants/companies/CompanyConstants';
+import { phoneHref } from '../../utils/companies/CompanyLinkUtility';
 import {
-  formatPrice,
   usedDisclaimer,
   usedEquipment,
   usedFaqs,
 } from '../../constants/equipment/UsedEquipmentConstants';
+import { formatPrice } from '../../utils/prices/PriceUtility';
 import { useSEO } from '../../hooks/seo/useSEO';
 import {
   breadcrumbSchema,

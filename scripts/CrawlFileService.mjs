@@ -7,8 +7,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const { company, addressOf, indexable } = await import(
+const { company, indexable } = await import(
   pathToFileURL(resolve(root, 'src/constants/companies/CompanyConstants.js'))
+);
+const { addressOf } = await import(
+  pathToFileURL(resolve(root, 'src/utils/companies/CompanyLinkUtility.js'))
 );
 const { equipment, equipmentGroups } = await import(
   pathToFileURL(resolve(root, 'src/constants/equipment/EquipmentConstants.js'))

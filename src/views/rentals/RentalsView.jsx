@@ -19,7 +19,7 @@ import {
   rentalTimeFrames,
 } from '../../constants/rentals/RentalConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
-import { buildRentalRequest } from '../../services/requests/RequestEmailService';
+import { buildRentalRequest } from '../../utils/requests/RequestEmailUtility';
 import { useSentRequest } from '../../hooks/requests/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { faqSchema } from '../../utils/seo/StructuredDataUtility';

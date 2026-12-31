@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import Photo from '../photos/Photo';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
+import Photo from '../../../components/photos/Photo';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
 
 export default function PartTile({ category }) {
   return (

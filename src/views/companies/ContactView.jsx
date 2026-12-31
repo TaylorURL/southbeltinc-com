@@ -9,12 +9,8 @@ import LocationCards from '../../components/locations/LocationCards';
 import PageHeader from '../../components/page-bands/PageHeader';
 import { company } from '../../constants/companies/CompanyConstants';
 import { focusField, useContactForm } from '../../hooks/forms/useContactForm';
-import {
-  buildContactRequest,
-  deskFor,
-  requestTopics,
-  topicByValue,
-} from '../../services/requests/RequestEmailService';
+import { requestTopics, topicByValue } from '../../constants/requests/RequestTopicConstants';
+import { buildContactRequest, deskFor } from '../../utils/requests/RequestEmailUtility';
 import { useSentRequest } from '../../hooks/requests/useSentRequest';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { localBusinessSchema } from '../../utils/seo/StructuredDataUtility';

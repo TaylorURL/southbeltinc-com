@@ -1,6 +1,6 @@
 // Width and height are the original's, so an img reserves the right box whatever cut loads.
 // A new photo needs cutting at these widths plus a line here.
-const photos = {
+export const photos = {
   'crew-under-plant': { widths: [480, 800, 1200, 1600], width: 4480, height: 6720 },
   'bp-14-plant': { widths: [480, 800, 1200, 1600], width: 4160, height: 2340 },
   'bp-14-augerless-plant': { widths: [480, 800, 1200], width: 1400, height: 1050 },
@@ -45,20 +45,3 @@ const photos = {
   'part-pneumatics': { widths: [373], width: 373, height: 280 },
   'part-pumps': { widths: [373], width: 373, height: 280 },
 };
-
-/**
- * The attributes an `img` needs for a named photo: the second cut as the
- * fallback source, every cut in the srcset, and the intrinsic box.
- */
-export function photo(name) {
-  const entry = photos[name];
-  if (!entry) throw new Error(`No photo named ${name}`);
-  const { widths, width, height } = entry;
-  const fallback = widths[Math.min(1, widths.length - 1)];
-  return {
-    src: `/photos/${name}-${fallback}.webp`,
-    srcSet: widths.map((w) => `/photos/${name}-${w}.webp ${w}w`).join(', '),
-    width,
-    height,
-  };
-}

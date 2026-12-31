@@ -1,14 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Facebook } from 'lucide-react';
 import Logo from './Logo';
-import {
-  addressOf,
-  company,
-  mainPhone,
-  mapHref,
-  phoneHref,
-  telHref,
-} from '../../constants/companies/CompanyConstants';
+import { company, mainPhone } from '../../constants/companies/CompanyConstants';
+import { addressOf, mapHref, phoneHref, telHref } from '../../utils/companies/CompanyLinkUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { currentYear } from '../../utils/time/LocalTimeUtility';
 

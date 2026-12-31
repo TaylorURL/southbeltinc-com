@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { photo } from '../../constants/photos/PhotoConstants';
+import { photo } from '../../utils/photos/PhotoUtility';
 
 // `sizes` must give the rendered width at each breakpoint; the full-viewport default only suits full-bleed bands.
 // Priority photos skip the fade: the shell already drew them, and fading would blink them out.

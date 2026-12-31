@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 73,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "review 4": "accepted; both comments deleted",
+    "review 3": "accepted; after a failed write a tab keeps its copy and takes in parts other tabs added; a quantity another tab changed on a part both hold is not merged",
+    "review 2": "accepted; quantities are added as numbers, in the row and in the header count",
+    "review 1": "accepted; Undo Clear shows whenever a cleared list is held, and removing a part in this tab drops it",
+    "src/context/quotes/QuoteContext.jsx": "a tab still running the old code can overwrite the list until it reloads, because the guard cannot reach code already loaded",
+    "loop": "rounds run directly against step 3's end conditions, because the loop script acts on another machine's folder",
+    ".agents/Project.md": "one file is enough for a repo with under 30 lines of instructions",
+    "api": "stays, because Vercel serves api/version.js at /api/version, which is a public address",
+    "middleware.js": "stays at the top under its name, because Vercel looks it up there",
+    "src/utils/loading/LazyRouteUtility.jsx": "stays a utility, because it takes a loader and returns a component and reaches nothing itself",
+    "src/hooks/forms/useContactForm.js": "focusField stays, because it only serves the form this hook validates",
+    "src/constants": "one-line lookups over a table in the same file (equipmentBySlug, equipmentIn, brandLogo, featuredServices) stay beside the table; helpers that compute something moved to utils"
+  },
+  "misses": []
+}

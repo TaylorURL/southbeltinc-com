@@ -10,15 +10,14 @@ import { brands } from '../../constants/brands/BrandConstants';
 import { company } from '../../constants/companies/CompanyConstants';
 import { partsFaqs } from '../../constants/faqs/FAQConstants';
 import { categoryBySlug, partCategories } from '../../constants/parts/PartCategoryConstants';
-import { searchParts } from '../../constants/parts/PartConstants';
-import { fitDescription, useSEO } from '../../hooks/seo/useSEO';
+import { searchParts } from '../../utils/parts/PartSearchUtility';
+import { useSEO } from '../../hooks/seo/useSEO';
+import { fitDescription } from '../../utils/seo/DescriptionUtility';
 import { faqSchema } from '../../utils/seo/StructuredDataUtility';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 
-/**
- * The catalog filters by query string, so the head follows the category in
- * view while the canonical stays on the one indexable address, `/parts`.
- */
+// The catalog filters by query string, so the head follows the category in view while
+// the canonical stays on the one indexable address, `/parts`.
 export const metadata = (category) => ({
   title: category
     ? `${category.name} for Concrete Batch Plants`

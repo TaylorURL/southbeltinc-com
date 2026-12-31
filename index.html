@@ -12,7 +12,7 @@
       name="description"
       content="Southbelt builds batch plants, services and troubleshoots them, orders their parts and installs vulcanized belting, from yards in Houston, San Marcos and Dallas."
     />
-    <!-- Written by scripts/generate-crawl-files.mjs from VITE_SITE_INDEXABLE. -->
+    <!-- Written by scripts/CrawlFileService.mjs from VITE_SITE_INDEXABLE. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href="https://southbelt.taylorurl.com/" />
     <!-- Static tags for fetchers that do not run the app; each route rewrites them on mount. -->
@@ -296,7 +296,7 @@
           }
           return parts.join(' ');
         }
-        // Asset failures wait HOLD_MS. ChunkRecoveryUtility.js fires the refresh event when a reload will fix them,
+        // Asset failures wait HOLD_MS. ChunkRecoveryService.js fires the refresh event when a reload will fix them,
         // which drops them; anything still held after the wait is a real failure.
         var HOLD_MS = 1500;
         var heldAssets = [];
@@ -393,7 +393,7 @@
         }
       })();
     </script>
-    <!-- Recovers when the entry bundle never arrives (ChunkRecoveryUtility.js lives in that bundle, so it cannot): retries
+    <!-- Recovers when the entry bundle never arrives (ChunkRecoveryService.js lives in that bundle, so it cannot): retries
          twice with a query string, then reloads once per tab. A bundle that arrived but will not parse ends the recovery. -->
     <script>
       (function () {
@@ -606,7 +606,7 @@
                 />
               </span>
             </a>
-            <!-- The Equipment panel, on <details> so it opens with no script. scripts/generate-crawl-files.mjs
+            <!-- The Equipment panel, on <details> so it opens with no script. scripts/CrawlFileService.mjs
                  writes the list inside #shell-equipment on each build. -->
             <nav aria-label="Main" class="hidden items-center gap-7 lg:flex">
               <details class="relative">

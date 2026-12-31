@@ -46,14 +46,6 @@ export const usedEquipment = [
   },
 ];
 
-/** Whole dollars, the way the listings print them. */
-export const formatPrice = (amount) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(amount);
-
 /** Questions the used equipment page answers, in the company's words. */
 export const usedFaqs = [
   {
